@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root="$(cd -- "$(dirname -- "$0")" && pwd)"
+cd "$root"
+# Inside the aws-guardrails repository, reuse its uv environment (`uv sync` at the root).
+if [[ ! -x "$root/.venv/bin/python" && -f "$root/../pyproject.toml" && -x "$root/../.venv/bin/python" ]]; then
+  repo_python="$root/../.venv/bin/python"
+fi
+python="${CONTEXT_ENGINE_PYTHON:-${repo_python:-$root/.venv/bin/python}}"
+if [[ ! -x "$python" ]]; then
+  echo 'Run ./setup-pilot (or uv sync at the repository root) first, or set CONTEXT_ENGINE_PYTHON.' >&2
+  exit 2
+fi
+exec "$python" "$root/pilot_server.py"

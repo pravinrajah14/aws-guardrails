@@ -16,6 +16,20 @@ On macOS with Homebrew:
 
 It checks that everything is there, warms up the model, and opens http://127.0.0.1:8000. Once a rule is ready, the Check and run tab lets you run the agent against it. Run `./demo --fresh` to run it with no saved answers.
 
+## Context engine pilot
+
+`context_pilot/` creates a Dogwood policy from a sentence plus approved context,
+verifies and repairs it, and runs a local agent through the saved policy. It uses
+the same setup as above.
+
+    ./pilot                  # pilot UI at http://127.0.0.1:8774
+    ./pilot policy create --request context_pilot/public_loop_examples/scoped-approval.request.json
+    ./pilot policy test --tasks context_pilot/public_loop_examples/approval-recovery.tasks.json
+    ./pilot test             # offline unit tests
+    ./pilot help
+
+See [context_pilot/README.md](context_pilot/README.md) for the full workflow.
+
 ## Known Problems
 - Stuck on "Waiting for Ollama": run `brew services restart ollama`, then `./demo` again.
 - "dogwood not found": open a new terminal, or run `source "$HOME/.cargo/env"`.

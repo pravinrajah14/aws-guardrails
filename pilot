@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Context engine pilot (context_pilot/), run from the repository's uv environment.
+#
+#   ./pilot                      open the pilot UI at http://127.0.0.1:8774
+#   ./pilot policy create|confirm|test ...   console workflow (see context_pilot/README.md)
+#   ./pilot verify REQUEST.json [--candidate DRAFT.json] [--out DIR]
+#   ./pilot authoring-ui         older interactive authoring UI at http://127.0.0.1:8772
+#   ./pilot test                 offline unit tests
+#   ./pilot validate [--with-model]   full offline validation suite
+set -euo pipefail
+
+root="$(cd -- "$(dirname -- "$0")" && pwd)"
+engine="$root/context_pilot"
+
+if ! command -v uv >/dev/null 2>&1; then
+  echo "uv is missing. Install it with: brew install uv" >&2
+  exit 2
+fi
+
+if [[ -z "${DOGWOOD:-}" ]] && ! command -v dogwood >/dev/null 2>&1 && [[ ! -x "$HOME/.cargo/bin/dogwood" ]]; then
+  echo "Dogwood is missing. See README.md." >&2
+  exit 2
+fi
+
+# The pilot's modules import each other by file name. Scripts are run by path so
+# their folder is on sys.path; tests and validation also expect it as the cwd.
+run() { exec uv run --project "$root" python "$@"; }
+
+case "${1:-}" in
+  "") run "$engine/pilot_server.py" ;;
+  policy) shift; run "$engine/policy_cli.py" "$@" ;;
+  verify) shift; run "$engine/public_loop.py" author --request "$@" ;;
+  authoring-ui) shift; PORT="${PORT:-8772}" run "$engine/server.py" "$@" ;;
+  test) shift; cd "$engine"; run -m unittest discover -p 'test_*.py' "$@" ;;
+  validate) shift; cd "$engine"; run eval/standalone_validation.py "$@" ;;
+  -h|--help|help) sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *) echo "Unknown command: $1 (try ./pilot help)" >&2; exit 2 ;;
+esac

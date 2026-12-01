@@ -4,7 +4,7 @@ set -euo pipefail
 root="$(cd -- "$(dirname -- "$0")" && pwd)"
 cd "$root"
 
-for candidate in "${CONTEXT_ENGINE_PYTHON:-}" "$root/.venv/bin/python" python3; do
+for candidate in "${CONTEXT_ENGINE_PYTHON:-}" "$root/.venv/bin/python" "$root/../.venv/bin/python" python3; do
   if [[ -n "$candidate" ]] && "$candidate" -c 'import z3' >/dev/null 2>&1; then
     exec "$candidate" "$root/policy_cli.py" "$@"
   fi

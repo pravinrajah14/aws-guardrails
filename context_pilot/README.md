@@ -287,16 +287,28 @@ Source modules and the commands above cover the supported local workflow.
 
 ## Run from the AWS Guardrails repository
 
+From the repository root, after `uv sync` (see the root README):
+
 ```sh
-cd prototype/standalone
-./setup-pilot
-./pilot
+./pilot                 # visual pilot at http://127.0.0.1:8774
+./pilot policy create --request context_pilot/public_loop_examples/scoped-approval.request.json
+./pilot policy test --tasks context_pilot/public_loop_examples/approval-recovery.tasks.json
+./pilot test            # offline unit tests
+./pilot validate        # full offline validation suite
 ```
 
-This standalone application has its own commands and tests. The repository's
-existing converter, store and demo remain separate. Dogwood 1.1.0, Python 3.10+
-and an installed local Qwen2.5 7B model are the tested configuration.
+These use the repository's shared uv environment, so no separate `.venv` or
+`./setup-pilot` is needed. The launchers in this folder (`./pilot`, `./policy`,
+`./verify-policy`, `./start.sh`) also fall back to that environment, and the
+commands above that start with `.venv/bin/python` work as `../.venv/bin/python`.
+`./setup-pilot` and `requirements.txt` remain for the exported archive.
 
-Run the offline suite with `.venv/bin/python eval/standalone_validation.py`.
+This application keeps its own flat-module layout because creation copies these
+source files into sealed workspaces and records their hashes. For that reason it
+is excluded from the repository's ruff and pytest runs and is tested with
+`./pilot test`, which `scripts/check.sh` runs. The repository's converter, store
+and `./demo` remain separate. Dogwood 1.1.0, Python 3.10+ and an installed local
+Qwen2.5 7B model are the tested configuration.
+
 Read [the measured results](evidence/RESULTS.md) for the controlled comparison,
 posthoc repairs, unresolved cases and reproduction instructions.

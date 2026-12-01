@@ -21,3 +21,11 @@ dev = [
 
 [tool.ruff]
 line-length = 120
+# context_pilot/ keeps the exact source recorded in its evidence manifests; it is
+# checked by its own test suite (`./pilot test`) instead of the repo-wide lint.
+extend-exclude = ["context_pilot"]
+
+[tool.pytest.ini_options]
+# context_pilot/ uses flat, file-name imports (engine, tools, eval, ...) that clash
+# with other folders in one pytest process; `./pilot test` runs it separately.
+addopts = "--ignore=context_pilot"

@@ -6,7 +6,8 @@ model outputs, seals, scorecards, failed attempts and smoke receipts; it include
 synthetic data only. Absolute local paths inside historical records are provenance,
 not portable commands. No values in the historical records have been rewritten.
 
-From `prototype/standalone`, unpack with:
+From `context_pilot/` (after `uv sync` at the repository root, `../.venv/bin/python`
+works wherever `.venv/bin/python` appears below), unpack with:
 
 ```sh
 .venv/bin/python -m tarfile -e evidence/slot-extraction-evidence.tar.xz .

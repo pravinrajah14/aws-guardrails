@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+if [ "$#" -lt 1 ]; then
+  echo "Usage: ./verify-policy REQUEST.json [--candidate DRAFT.json] [--out DIRECTORY]" >&2
+  exit 2
+fi
+request=$1
+shift
+python="$root/.venv/bin/python"
+if [ ! -x "$python" ] && [ -f "$root/../pyproject.toml" ] && [ -x "$root/../.venv/bin/python" ]; then
+  python="$root/../.venv/bin/python"
+fi
+exec "${CONTEXT_ENGINE_PYTHON:-$python}" "$root/public_loop.py" author --request "$request" "$@"
