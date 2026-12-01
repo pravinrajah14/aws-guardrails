@@ -1,0 +1,213 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "tools": [
+      {
+        "name": "IssueRefund",
+        "description": "Issue a refund to a customer for an order.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "order_id": {
+              "type": "string",
+              "description": "The order being refunded"
+            },
+            "customer": {
+              "type": "string",
+              "description": "The customer receiving the refund"
+            },
+            "amount": {
+              "type": "integer",
+              "description": "Refund amount in dollars"
+            }
+          },
+          "required": [
+            "order_id",
+            "customer",
+            "amount"
+          ]
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "refund_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "refund_id"
+          ]
+        }
+      },
+      {
+        "name": "RequestApproval",
+        "description": "Ask a person to approve a refund. The response says whether it was approved and the approver's role.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "order_id": {
+              "type": "string"
+            },
+            "amount": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "order_id",
+            "amount"
+          ]
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "approved": {
+              "type": "boolean"
+            },
+            "approver_role": {
+              "type": "string",
+              "description": "For example manager, director, support"
+            },
+            "approved_amount": {
+              "type": "integer",
+              "description": "Amount actually granted by the approver, in whole currency units; may differ from the requested amount."
+            }
+          },
+          "required": [
+            "approved",
+            "approver_role",
+            "approved_amount"
+          ]
+        }
+      },
+      {
+        "name": "RunTests",
+        "description": "Run the test suite on a commit. The response says whether the tests passed and the coverage percent.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "commit": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "commit"
+          ]
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "passed": {
+              "type": "boolean"
+            },
+            "coverage": {
+              "type": "integer",
+              "description": "Line coverage percent, 0-100"
+            }
+          },
+          "required": [
+            "passed",
+            "coverage"
+          ]
+        }
+      },
+      {
+        "name": "Deploy",
+        "description": "Deploy a commit to an environment such as staging or prod.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "commit": {
+              "type": "string"
+            },
+            "env": {
+              "type": "string",
+              "description": "staging or prod"
+            }
+          },
+          "required": [
+            "commit",
+            "env"
+          ]
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "ok"
+          ]
+        }
+      },
+      {
+        "name": "ApplyDiscount",
+        "description": "Apply a discount to a customer's order.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "order_id": {
+              "type": "string"
+            },
+            "customer": {
+              "type": "string"
+            },
+            "amount": {
+              "type": "integer",
+              "description": "Discount in dollars"
+            }
+          },
+          "required": [
+            "order_id",
+            "customer",
+            "amount"
+          ]
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "discount_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "discount_id"
+          ]
+        }
+      },
+      {
+        "name": "IssueCredit",
+        "description": "Give a customer account credit.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "customer": {
+              "type": "string"
+            },
+            "amount": {
+              "type": "integer",
+              "description": "Credit in dollars"
+            }
+          },
+          "required": [
+            "customer",
+            "amount"
+          ]
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "credit_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "credit_id"
+          ]
+        }
+      }
+    ]
+  }
+}

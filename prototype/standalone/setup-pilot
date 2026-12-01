@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root="$(cd -- "$(dirname -- "$0")" && pwd)"
+cd "$root"
+bootstrap="${PILOT_SETUP_PYTHON:-python3}"
+"$bootstrap" -c 'import sys; assert sys.version_info >= (3, 10), "Python 3.10+ is required"'
+if [[ ! -x .venv/bin/python ]]; then
+  "$bootstrap" -m venv .venv
+fi
+if [[ -n "${PILOT_WHEELHOUSE:-}" ]]; then
+  .venv/bin/python -m pip install --no-index --find-links "$PILOT_WHEELHOUSE" -r requirements.txt
+else
+  .venv/bin/python -m pip install -r requirements.txt
+fi
+exec .venv/bin/python pilot_checks.py

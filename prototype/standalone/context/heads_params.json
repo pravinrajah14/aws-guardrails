@@ -1,0 +1,17 @@
+{
+  "beta": {
+    "type": 5.0,
+    "action": 2.0,
+    "related": 5.0,
+    "conv": 2.0,
+    "cue": 5.0,
+    "text": 0.0,
+    "beh": 0.0
+  },
+  "alpha": 0.02,
+  "kappa": 0.0,
+  "rho": 0.8,
+  "rho_perm": 0.9,
+  "min_mass": 0.3,
+  "fitted_on": "34-rule synthetic library, leave-one-out likelihood"
+}

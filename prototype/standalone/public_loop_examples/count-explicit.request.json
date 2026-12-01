@@ -1,0 +1,9 @@
+{
+  "sentence": "At most 3 refund attempts per agent within the last 1 hour.",
+  "scope": {
+    "organization": "synthetic-public-demo",
+    "environment": "production"
+  },
+  "as_of": "2026-11-29T12:00:00Z",
+  "sources": []
+}

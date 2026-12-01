@@ -1,0 +1,7 @@
+{
+  "evidence_outcome": {"value": "outcome", "why": "Only a completed yes counts: a granted approval or a passing test run. Asking alone never counts."},
+  "unrestricted": {"value": "allowed", "why": "Anything the rule doesn't restrict is allowed. Without this, Dogwood blocks everything nothing permits."},
+  "per": {"value": "agent", "why": "Limits are counted per agent unless the rule says otherwise."},
+  "count_what": {"value": "completed", "why": "Limits count completed actions. Open team question: AWS recommends counting requests, because parallel calls can get past a limit that counts completed ones."},
+  "same_item": {"value": "shared_ids", "why": "Evidence must be for the same item: the identifier fields both tools share, such as order_id or commit."}
+}

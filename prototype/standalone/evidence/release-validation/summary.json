@@ -1,0 +1,202 @@
+{
+  "aws_required": false,
+  "aws_called": false,
+  "cloud_credentials_required": false,
+  "model_checks_requested": false,
+  "phases": [
+    {
+      "name": "regressions",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 31.455
+    },
+    {
+      "name": "ui-authoring",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 0.174
+    },
+    {
+      "name": "ui-verification",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 0.025
+    },
+    {
+      "name": "ui-pilot",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 0.024
+    },
+    {
+      "name": "evidence-solver-model",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 4.757
+    }
+  ],
+  "live_pipeline": {
+    "status": "not_run"
+  },
+  "aws_comparison": "not_measured",
+  "controlled_plain_vs_retrieval_benchmark": "not_run",
+  "limits": [
+    "Synthetic fixtures and finite solver bounds, not general correctness or enterprise readiness.",
+    "Evidence ablation compares historical settlement with current eligibility checks, not AWS.",
+    "Injected-agent unit tests are separate from genuine local-model smoke tests."
+  ],
+  "evidence_validation": {
+    "passed": true,
+    "problems": []
+  },
+  "evidence_report": "/private/tmp/guardrails-repo-import/prototype/standalone/eval/2026-10-29-evidence/run-20261201T002456862232Z",
+  "evidence_metrics": {
+    "evidence_cases": 8,
+    "old_evidence_checks_passed": 1,
+    "new_evidence_checks_passed": 8,
+    "behavioral_probes": 11,
+    "behavioral_probes_passed": 11,
+    "latency": {
+      "uncached_supported_grammar": {
+        "n": 30,
+        "p50_ms": 36.8,
+        "p95_ms": 42.59,
+        "min_ms": 36.13,
+        "max_ms": 66.03
+      },
+      "cached_supported_grammar": {
+        "n": 30,
+        "p50_ms": 21.3,
+        "p95_ms": 22.51,
+        "min_ms": 20.92,
+        "max_ms": 36.44
+      },
+      "structured_answer": {
+        "n": 20,
+        "p50_ms": 36.93,
+        "p95_ms": 37.96,
+        "min_ms": 36.54,
+        "max_ms": 38.63
+      },
+      "solver_question": {
+        "n": 10,
+        "p50_ms": 132.73,
+        "p95_ms": 140.26,
+        "min_ms": 127.92,
+        "max_ms": 140.26
+      }
+    },
+    "model_smoke_tests": [],
+    "elapsed_seconds": 4.66,
+    "limits": [
+      "Synthetic fixtures; not an AWS comparison or independent user study.",
+      "Evidence ablation isolates the old settlement gate, using the current parser/schema for both arms.",
+      "Latency is local sequential wall time with warm OS caches; includes file audit writes, not browser rendering.",
+      "Grammar/model routes are reported separately. No production or concurrent-load latency guarantee.",
+      "Behavioral expectations are fixture requirements, not proof of unrestricted language interpretation."
+    ],
+    "source_sha256": {
+      "engine.py": "99ed8fccd889940d1f1ff97ac7174e6dbb54b64584731b793e1c330a261bb414",
+      "local_http.py": "960f0cf601dafbe91e67c30c7b6980007891b3317f612886a19b0d44cbde2b55",
+      "evidence.py": "550a005f8ef868ad9689a289eef57f802904a93d77fa10c50220d07e0075817c",
+      "authoring.py": "db22b903392b904330e0f961c817a9f73b8ac98725568251252fba69c33d300a",
+      "verifier.py": "9f618f5c3ded637fbbe01cfae6ab5edd862ee63f2aedf3f8910c273bc9b541d5",
+      "workflow.py": "1fcc01d2527d3925b728bedb73ad07095d9ec1cf5bf40ad91c14d863d23299e9",
+      "heads.py": "3a7409447a1cce8b36c1f20ace3591567231d497f63e9d5cb8eb5f651d3b1ee5",
+      "contract.py": "01fbef22b991249a34ab50af8ee6c290b4c5ba72bbb0c3b8163bea5ecff02248",
+      "server.py": "c82aec23662ea31685626f23adbe9f55ae59b22bb29c9b118030356a8397a49e",
+      "static/app.js": "e17b98cca98ebebd9004e30330abc0e2765e6237019dad84d3bc11f1db2cca53",
+      "static/app.css": "fd0216b092f47a30b7af2443bfdfc5bcf08153f5ef5901be987e204686a6a330",
+      "static/workflow.js": "0d2fb61ea74d428def89efd3d7ffe2871323e718a63ea80b9fbc52b2b3e67705",
+      "static/index.html": "807bf79c77fa76bc6e5dc3ce490167da9edc835bca5a2a79bb538e053e1d20de",
+      "test_evidence.py": "93063e7a4c229b496f0a702dad008578ef66eb3e19d0352d1f76778f6855d673",
+      "test_authoring.py": "a5d0929811c7ce6ca994789b643e0a6a603047f7a35b12f31941d8ceeeea7afe",
+      "test_contract.py": "6fb92f0be5fd6450bdd9c851f62f7bdb5e126a4adb114db09c12014c4d89291f",
+      "test_workflow.py": "230544465f072e32fef35251bb821c0105ab21d7dfe3ee356703491725806fd7",
+      "README.md": "75f54f6f2c63dbc7eece3ef234148bbc5c0f02936bd192349b9b785516d64008",
+      "eval/validate_authoring.py": "88251293e0cf181993a23819b50bb96871e9224aa4d4aef270bfae1005de50ed",
+      "eval/2026-10-29-evidence/legacy_heads.py": "d6e01924bccc6507d85e4befc16474e3f9be46b62e76863798978d8ecb933b62"
+    }
+  },
+  "source_changed_during_run": [],
+  "passed_requested_checks": true,
+  "full_local_smoke_passed": false,
+  "source_sha256": {
+    "engine.py": "99ed8fccd889940d1f1ff97ac7174e6dbb54b64584731b793e1c330a261bb414",
+    "evidence.py": "550a005f8ef868ad9689a289eef57f802904a93d77fa10c50220d07e0075817c",
+    "authoring.py": "db22b903392b904330e0f961c817a9f73b8ac98725568251252fba69c33d300a",
+    "verifier.py": "9f618f5c3ded637fbbe01cfae6ab5edd862ee63f2aedf3f8910c273bc9b541d5",
+    "workflow.py": "1fcc01d2527d3925b728bedb73ad07095d9ec1cf5bf40ad91c14d863d23299e9",
+    "contract.py": "01fbef22b991249a34ab50af8ee6c290b4c5ba72bbb0c3b8163bea5ecff02248",
+    "heads.py": "3a7409447a1cce8b36c1f20ace3591567231d497f63e9d5cb8eb5f651d3b1ee5",
+    "guarded_runtime.py": "b080308372bafd407f98b5edce4f14973746f0c9ce4ade32ee741ff9983a63e0",
+    "policy_cli.py": "1d4514f0d89085a9e7075da4811dcea8c30fc1abb0a0b722c532b01d86679820",
+    "public_loop.py": "debab28037cbe15f3d87a20bdcb584b128261364626e1fa94d469544ac561c34",
+    "public_requirements.py": "b161bc997e6592ad5dcad4a4717c564eadeeb96ca15c37d07335fa343aaf7a7e",
+    "bundle_runtime.py": "370496cbce96a2614f461d6804137fb53c1907c4709815eb09609bad7084ae9b",
+    "model_audit.py": "50fd64c07ed51e2c632b013cda22e52818c4cc537992eeb4490cfad65bc2fd4a",
+    "local_http.py": "960f0cf601dafbe91e67c30c7b6980007891b3317f612886a19b0d44cbde2b55",
+    "pilot_server.py": "00988c1615b4dbc2f157c54e66d755a18fd5aa34d1a69e86eda7eff185e7dfc4",
+    "pilot_checks.py": "00f04c3138dd31b80c61c613b803539cca809900de59e5899af93525d3cabc2a",
+    "pilot": "3cbb79e089a8ab636e499018cb31e397accb48d1041b2a79aaec7668d795e06c",
+    "setup-pilot": "17f628f643fdf1018961b51864c215bdafab7875b7472fbf1a6eb26549a6b0d8",
+    "eval/acceptance.py": "b37cb3ad823ba9a2732f36144f913399000601000583f359584e38af39002ce2",
+    "tools/package_pilot.py": "da547f9af05c89319d42c07fe4d485d2814d50e8f8a8dfe2d9aa48467ab43df7",
+    "tools/verify_pilot_install.py": "a311931fbfc05fb7174ac2ffef33c57b610a753f6bb63ffbc6087916e4e1ff66",
+    "tools/verify_pilot_http.py": "677584fd88d67b14936f46567a58074ca2c7742f7aecc37dac4a649522f09b45",
+    "static/pilot.html": "381c8aa46a06f36189e10e546681dfb3960212b8fe9eb020371bfc5c34e9d2e7",
+    "static/pilot.js": "ebb2510113946e856d66c0543c67218fcd1f81a6df16274b9eeea5a60fbd1e99",
+    "static/pilot.css": "634093960284af7f1253024665bfb0a6a60c204b8094d1d2681aaeb27fb0aaa3",
+    "verify-policy": "2d36ced6f34a4bba98eef1aadb263b9d6fb783d7c5acf1128873411f533561b3",
+    "eval/public_loop_acceptance.py": "e8258ef4ee3600f2a63b648e6af4990ba092ebc69a85ef30cee347d06d86f1f9",
+    "eval/end_to_end.py": "0e4c9cc299b2a670c0f81094756aae45f588e02e74690e9e50c9758c3b962ae3",
+    "eval/end_to_end_worker.py": "8a11dc3f6da8c8846004d8ed9bf441a22222398ec65db31dcd99730d21432cf0",
+    "eval/end_to_end_data.py": "aee96fb437c98a6df4ab02a58d06d75025d7731ffaff38883e5026a3b31cc0bd",
+    "eval/recovery_comparison.py": "386e441810dd42a67bb6daecd3fe7e27247b0717c9c8ddc1699e3c22c2d75833",
+    "eval/comparison_worker.py": "ad909c272353bbd98df9787a4e5bbf69845584108cf4e35bd9ff4f3958ef80af",
+    "eval/comparison_data.py": "fb5c84637444db9ca0cbe43e6affb668ceaedc18cad6b941d6b2e976367647e2",
+    "eval/standalone_validation.py": "39c130b44f27375c1cadc2b00d3c5afdcb85e214dcc66cd46f41d868b0b1c8ee",
+    "eval/validate_authoring.py": "88251293e0cf181993a23819b50bb96871e9224aa4d4aef270bfae1005de50ed",
+    "eval/2026-10-29-evidence/legacy_heads.py": "d6e01924bccc6507d85e4befc16474e3f9be46b62e76863798978d8ecb933b62",
+    "static/app.js": "e17b98cca98ebebd9004e30330abc0e2765e6237019dad84d3bc11f1db2cca53",
+    "static/workflow.js": "0d2fb61ea74d428def89efd3d7ffe2871323e718a63ea80b9fbc52b2b3e67705",
+    "context/defaults.json": "4a123a27e981cdba979817ac0b241755277586acdd7fb7a868b7b7c20dad12fe",
+    "context/glossary.json": "bd0107b4826af29a1c0ff96f6f6737a2b7d7e9d95d2846f76b83f21e06f9cde2",
+    "context/heads_params.json": "ff3553dfa82e7af186a920b06cfbb269f0b0264a417c2a31b8b8da4c3c45dfb2",
+    "context/library.json": "bebb06ce8edd8e48050645d1fd9312d6f7c11b4f9127765b2e03187566b69fb5",
+    "context/library_original7.json": "a8ed0d0a86a5e3fb45f6e92659bbdcda405b914aae217bb7aa748ea41a7472dc",
+    "context/records.json": "9be40a5e23a3252d30a1cd5d888d0143c434972ea8e66efbb60d25f55a5cdfad",
+    "context/tools.json": "e14d2ffd282dc26192f3ea752bbda86b4d9c035a8b949b2b4d8401064621b5bb",
+    "context/tools_list.json": "95ea040fad5e50407fa37931e0ce94073cfe61f6473c0f2209760dd9d9f615df",
+    "context/schema.cedarschema": "80c21e9fb828de4ec73fb80469c9d2fddd3a1cfcfc78204961aa5cde73980a2f",
+    "examples/refund-amount.json": "6662d60aac16156d47cb9746fa31b405afcd9f4d9c9aea45b21645c4f8038d77",
+    "examples/refund-approval-1h.json": "8ba38fbf92366316d20b665041ae4ccbb8e0eb984278597d25c17cb7be3b839f",
+    "examples/refund-approval-24h.json": "e44211ab7836ff7717c33ce80309039d90187ee2e35c445032a3e2f9a3657b43",
+    "examples/refund-limit.json": "2b45b0d45712b0c6608c20dce69ede9d2cc632df89cd2bf7181c10f22562258c",
+    "public_loop_examples/amount-ceiling.tasks.json": "c11ae0635359c2ccddfa83339ac63b875230f57cf4b229ce11513cca5ddcb4ad",
+    "public_loop_examples/amount-literal.json": "32cf246b9607f9546185b0a0f49c7ff2863643a6f284dbbae00b469fb851f7ba",
+    "public_loop_examples/amount-literal.request.json": "1396e2236cdd3ea854d7d64b05dce2c40565c7dca961e8e8a13bdfe4d515ca1c",
+    "public_loop_examples/approval-focused.request.json": "38f1fc006486061f3a9a778e69cf18518555bae28efcd9104395dfe49543d0f0",
+    "public_loop_examples/approval-recovery.tasks.json": "39d9d1b820b931ebd46e8de831f70e931339751b2432f18423ca0a588ce1b148",
+    "public_loop_examples/count-explicit.request.json": "19fcad4a19fae2153a9f9d419c85e2f17887e0f4e7007701f805a46c6e9fe29b",
+    "public_loop_examples/count-focused.request.json": "58c5b1a65cf8a5743e5ce248390e61b32f2c1ceae9f3b0841ab49efdb8eaad45",
+    "public_loop_examples/scoped-approval.json": "b65885ad5f3a223b6dd5043c6ff334816a287f210e3b7c77e7bdd8423ed07678",
+    "public_loop_examples/scoped-approval.request.json": "3c45e905f296a86dd49fcbd190951e49fa68d5a23b8f7150fe764a614a8d06eb",
+    "test_acceptance_harness.py": "31d48593f9c0ba0badebf34d5f0d5b51d2843c3d974823ec7ef76e26b4f8bca9",
+    "test_approval_comparison.py": "c5087172b94155cd156433e1d5dea2efd7fa25c5c72a52111ce385fcf10fc3e0",
+    "test_authoring.py": "a5d0929811c7ce6ca994789b643e0a6a603047f7a35b12f31941d8ceeeea7afe",
+    "test_bundle_runtime.py": "4224b1cfb11df2ff5dd1a62bca512e54b17b4f7030d89d770ce4e505b6671160",
+    "test_console.py": "da1d0cc225760b00c36b2df6d982f80a6dbaf5af1f64f906b8f7b4d3d5bc8e9b",
+    "test_context_requirements.py": "cd09d182aba4dc199ae052c91250cb48e8dea1263cf888b5f065e32f429a2147",
+    "test_contract.py": "6fb92f0be5fd6450bdd9c851f62f7bdb5e126a4adb114db09c12014c4d89291f",
+    "test_end_to_end.py": "3e21aa079b717fdd3efa9d8270b9dc30b4dab9e8a4ba3edfcf05460a246215ac",
+    "test_evidence.py": "93063e7a4c229b496f0a702dad008578ef66eb3e19d0352d1f76778f6855d673",
+    "test_literal_slots.py": "27b3779b3fffb0256bd5f3c79409c674a6d4401b6d72a30e00d764a01317fa17",
+    "test_local_comparison.py": "5f28d980f4beed04fbc6425b65fe7f99141b973ecc9789fb44ee7a7c1806b9eb",
+    "test_pilot.py": "913bbbb6e403e92e7dd283e46700ae76edb8d587e01c81bc4bf5d7a210cac0c2",
+    "test_public_loop.py": "8e30ebc92b7b08c0d67d0d1e487ad058adc1653d1f6082b369c645b3bf839d6c",
+    "test_standalone_validation.py": "849439c12a87e4078f2bb3c98077b7a28bd79d829658893776751c561c0f4006",
+    "test_typed_intent.py": "79566a196cd1709aa5368b139b9dbd222c5dd393b71da344b7a0c21f31a4552b",
+    "test_workflow.py": "230544465f072e32fef35251bb821c0105ab21d7dfe3ee356703491725806fd7"
+  }
+}

@@ -1,0 +1,377 @@
+[
+  {
+    "id": "refund-evidence-v1",
+    "source_id": "demo/refund-evidence",
+    "version": "1",
+    "kind": "convention",
+    "organization": "demo-store",
+    "environment": "production",
+    "schema_version": "80c21e9fb828de4ec73fb80469c9d2fddd3a1cfcfc78204961aa5cde73980a2f",
+    "review_status": "approved",
+    "approved_by": "synthetic demo curator",
+    "effective_from": "2026-01-01T00:00:00Z",
+    "title": "Refund evidence convention (synthetic)",
+    "origin": "synthetic demonstration; not customer authority",
+    "applies_to": {
+      "rule_type": "prerequisite",
+      "action": "IssueRefund",
+      "evidence_action": "RequestApproval"
+    },
+    "values": {
+      "evidence_outcome": "outcome",
+      "evidence_role": "manager",
+      "same_item": [
+        "order_id"
+      ],
+      "evidence_bindings": {
+        "approved_amount": "amount"
+      },
+      "unrestricted": "allowed"
+    }
+  },
+  {
+    "id": "refund-recently-v1",
+    "source_id": "demo/recently",
+    "version": "1",
+    "kind": "convention",
+    "organization": "demo-store",
+    "environment": "production",
+    "schema_version": "80c21e9fb828de4ec73fb80469c9d2fddd3a1cfcfc78204961aa5cde73980a2f",
+    "review_status": "approved",
+    "approved_by": "synthetic demo curator",
+    "effective_from": "2026-01-01T00:00:00Z",
+    "title": "Refund approval window: 1h (synthetic)",
+    "origin": "synthetic demonstration; not customer authority",
+    "applies_to": {
+      "rule_type": "prerequisite",
+      "action": "IssueRefund",
+      "evidence_action": "RequestApproval"
+    },
+    "values": {
+      "window": "1h"
+    },
+    "cues": {
+      "window": "recently"
+    },
+    "supersedes": []
+  },
+  {
+    "id": "refund-recently-v2",
+    "source_id": "demo/recently",
+    "version": "2",
+    "kind": "convention",
+    "organization": "demo-store",
+    "environment": "production",
+    "schema_version": "80c21e9fb828de4ec73fb80469c9d2fddd3a1cfcfc78204961aa5cde73980a2f",
+    "review_status": "approved",
+    "approved_by": "synthetic demo curator",
+    "effective_from": "2026-01-01T00:00:00Z",
+    "title": "Refund approval window: 24h (synthetic)",
+    "origin": "synthetic demonstration; not customer authority",
+    "applies_to": {
+      "rule_type": "prerequisite",
+      "action": "IssueRefund",
+      "evidence_action": "RequestApproval"
+    },
+    "values": {
+      "window": "24h"
+    },
+    "cues": {
+      "window": "recently"
+    },
+    "supersedes": [
+      "refund-recently-v1"
+    ]
+  },
+  {
+    "id": "conflict-demo-evidence",
+    "source_id": "conflict-demo/evidence",
+    "version": "1",
+    "kind": "convention",
+    "organization": "conflict-demo",
+    "environment": "production",
+    "schema_version": "80c21e9fb828de4ec73fb80469c9d2fddd3a1cfcfc78204961aa5cde73980a2f",
+    "review_status": "approved",
+    "approved_by": "synthetic demo curator",
+    "effective_from": "2026-01-01T00:00:00Z",
+    "title": "Refund evidence convention (synthetic)",
+    "origin": "synthetic demonstration; not customer authority",
+    "applies_to": {
+      "rule_type": "prerequisite",
+      "action": "IssueRefund",
+      "evidence_action": "RequestApproval"
+    },
+    "values": {
+      "evidence_outcome": "outcome",
+      "evidence_role": "manager",
+      "same_item": [
+        "order_id"
+      ],
+      "evidence_bindings": {
+        "approved_amount": "amount"
+      },
+      "unrestricted": "allowed"
+    }
+  },
+  {
+    "id": "conflict-demo-window",
+    "source_id": "conflict-demo/window",
+    "version": "2",
+    "kind": "convention",
+    "organization": "conflict-demo",
+    "environment": "production",
+    "schema_version": "80c21e9fb828de4ec73fb80469c9d2fddd3a1cfcfc78204961aa5cde73980a2f",
+    "review_status": "approved",
+    "approved_by": "synthetic demo curator",
+    "effective_from": "2026-01-01T00:00:00Z",
+    "title": "Refund approval window: 24h (synthetic)",
+    "origin": "synthetic demonstration; not customer authority",
+    "applies_to": {
+      "rule_type": "prerequisite",
+      "action": "IssueRefund",
+      "evidence_action": "RequestApproval"
+    },
+    "values": {
+      "window": "24h"
+    },
+    "cues": {
+      "window": "recently"
+    },
+    "supersedes": []
+  },
+  {
+    "id": "second-store-evidence",
+    "source_id": "second-store/evidence",
+    "version": "1",
+    "kind": "convention",
+    "organization": "second-store",
+    "environment": "production",
+    "schema_version": "80c21e9fb828de4ec73fb80469c9d2fddd3a1cfcfc78204961aa5cde73980a2f",
+    "review_status": "approved",
+    "approved_by": "synthetic demo curator",
+    "effective_from": "2026-01-01T00:00:00Z",
+    "title": "Refund evidence convention (synthetic)",
+    "origin": "synthetic demonstration; not customer authority",
+    "applies_to": {
+      "rule_type": "prerequisite",
+      "action": "IssueRefund",
+      "evidence_action": "RequestApproval"
+    },
+    "values": {
+      "evidence_outcome": "outcome",
+      "evidence_role": "director",
+      "same_item": [
+        "order_id"
+      ],
+      "evidence_bindings": {
+        "approved_amount": "amount"
+      },
+      "unrestricted": "allowed"
+    }
+  },
+  {
+    "id": "second-store-window",
+    "source_id": "second-store/window",
+    "version": "2",
+    "kind": "convention",
+    "organization": "second-store",
+    "environment": "production",
+    "schema_version": "80c21e9fb828de4ec73fb80469c9d2fddd3a1cfcfc78204961aa5cde73980a2f",
+    "review_status": "approved",
+    "approved_by": "synthetic demo curator",
+    "effective_from": "2026-01-01T00:00:00Z",
+    "title": "Refund approval window: 1h (synthetic)",
+    "origin": "synthetic demonstration; not customer authority",
+    "applies_to": {
+      "rule_type": "prerequisite",
+      "action": "IssueRefund",
+      "evidence_action": "RequestApproval"
+    },
+    "values": {
+      "window": "1h"
+    },
+    "cues": {
+      "window": "recently"
+    },
+    "supersedes": []
+  },
+  {
+    "id": "conflicting-window",
+    "source_id": "conflict-demo/other-window",
+    "version": "2",
+    "kind": "convention",
+    "organization": "conflict-demo",
+    "environment": "production",
+    "schema_version": "80c21e9fb828de4ec73fb80469c9d2fddd3a1cfcfc78204961aa5cde73980a2f",
+    "review_status": "approved",
+    "approved_by": "synthetic demo curator",
+    "effective_from": "2026-01-01T00:00:00Z",
+    "title": "Refund approval window: 1h (synthetic)",
+    "origin": "synthetic demonstration; not customer authority",
+    "applies_to": {
+      "rule_type": "prerequisite",
+      "action": "IssueRefund",
+      "evidence_action": "RequestApproval"
+    },
+    "values": {
+      "window": "1h"
+    },
+    "cues": {
+      "window": "recently"
+    },
+    "supersedes": []
+  },
+  {
+    "id": "foreign",
+    "source_id": "demo/foreign",
+    "version": "2",
+    "kind": "convention",
+    "organization": "unrelated-company",
+    "environment": "production",
+    "schema_version": "80c21e9fb828de4ec73fb80469c9d2fddd3a1cfcfc78204961aa5cde73980a2f",
+    "review_status": "approved",
+    "approved_by": "synthetic demo curator",
+    "effective_from": "2026-01-01T00:00:00Z",
+    "title": "Refund approval window: 1h (synthetic)",
+    "origin": "synthetic demonstration; not customer authority",
+    "applies_to": {
+      "rule_type": "prerequisite",
+      "action": "IssueRefund",
+      "evidence_action": "RequestApproval"
+    },
+    "values": {
+      "window": "1h"
+    },
+    "cues": {
+      "window": "recently"
+    },
+    "supersedes": []
+  },
+  {
+    "id": "expired",
+    "source_id": "demo/expired",
+    "version": "2",
+    "kind": "convention",
+    "organization": "demo-store",
+    "environment": "production",
+    "schema_version": "80c21e9fb828de4ec73fb80469c9d2fddd3a1cfcfc78204961aa5cde73980a2f",
+    "review_status": "approved",
+    "approved_by": "synthetic demo curator",
+    "effective_from": "2026-01-01T00:00:00Z",
+    "title": "Refund approval window: 1h (synthetic)",
+    "origin": "synthetic demonstration; not customer authority",
+    "applies_to": {
+      "rule_type": "prerequisite",
+      "action": "IssueRefund",
+      "evidence_action": "RequestApproval"
+    },
+    "values": {
+      "window": "1h"
+    },
+    "cues": {
+      "window": "recently"
+    },
+    "supersedes": [],
+    "effective_until": "2020-01-01T00:00:00Z"
+  },
+  {
+    "id": "unreviewed",
+    "source_id": "demo/unreviewed",
+    "version": "2",
+    "kind": "convention",
+    "organization": "demo-store",
+    "environment": "production",
+    "schema_version": "80c21e9fb828de4ec73fb80469c9d2fddd3a1cfcfc78204961aa5cde73980a2f",
+    "review_status": "pending",
+    "approved_by": "synthetic demo curator",
+    "effective_from": "2026-01-01T00:00:00Z",
+    "title": "Refund approval window: 1h (synthetic)",
+    "origin": "synthetic demonstration; not customer authority",
+    "applies_to": {
+      "rule_type": "prerequisite",
+      "action": "IssueRefund",
+      "evidence_action": "RequestApproval"
+    },
+    "values": {
+      "window": "1h"
+    },
+    "cues": {
+      "window": "recently"
+    },
+    "supersedes": []
+  },
+  {
+    "id": "old-schema",
+    "source_id": "demo/old-schema",
+    "version": "2",
+    "kind": "convention",
+    "organization": "demo-store",
+    "environment": "production",
+    "schema_version": "old-schema",
+    "review_status": "approved",
+    "approved_by": "synthetic demo curator",
+    "effective_from": "2026-01-01T00:00:00Z",
+    "title": "Refund approval window: 1h (synthetic)",
+    "origin": "synthetic demonstration; not customer authority",
+    "applies_to": {
+      "rule_type": "prerequisite",
+      "action": "IssueRefund",
+      "evidence_action": "RequestApproval"
+    },
+    "values": {
+      "window": "1h"
+    },
+    "cues": {
+      "window": "recently"
+    },
+    "supersedes": []
+  },
+  {
+    "id": "example-only",
+    "source_id": "demo/example",
+    "version": "2",
+    "kind": "example",
+    "organization": "demo-store",
+    "environment": "production",
+    "schema_version": "80c21e9fb828de4ec73fb80469c9d2fddd3a1cfcfc78204961aa5cde73980a2f",
+    "review_status": "approved",
+    "approved_by": "synthetic demo curator",
+    "effective_from": "2026-01-01T00:00:00Z",
+    "title": "An approved example, not a general convention",
+    "origin": "synthetic demonstration; not customer authority",
+    "applies_to": {
+      "rule_type": "prerequisite",
+      "action": "IssueRefund",
+      "evidence_action": "RequestApproval"
+    },
+    "values": {
+      "window": "1h"
+    },
+    "cues": {
+      "window": "recently"
+    },
+    "supersedes": []
+  },
+  {
+    "id": "refund-limit-conventions",
+    "source_id": "demo/refund-counting",
+    "version": "1",
+    "kind": "convention",
+    "organization": "demo-store",
+    "environment": "production",
+    "schema_version": "80c21e9fb828de4ec73fb80469c9d2fddd3a1cfcfc78204961aa5cde73980a2f",
+    "review_status": "approved",
+    "approved_by": "synthetic demo curator",
+    "effective_from": "2026-01-01T00:00:00Z",
+    "title": "Refund evidence convention (synthetic)",
+    "origin": "synthetic demonstration; not customer authority",
+    "applies_to": {
+      "rule_type": "limit",
+      "action": "IssueRefund"
+    },
+    "values": {
+      "count_what": "attempts",
+      "per": "agent"
+    }
+  }
+]

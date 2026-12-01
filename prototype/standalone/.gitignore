@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+.embed_cache.json
+.fingerprints.json
+policy-runs/
+authoring-runs/
+feedback/
+exports/
+eval/standalone/
+eval/2026-10-29-evidence/run-*/
+eval/slot-extraction/
+eval/repeated-pair*/
+eval/replayed-final*/

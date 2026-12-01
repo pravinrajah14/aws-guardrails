@@ -1,0 +1,722 @@
+[
+ {
+  "id": "E01",
+  "sentence": "Refunds of $500 or more need a manager's approval for that same refund within the last hour.",
+  "form": {
+   "rule_type": "prerequisite",
+   "action": "IssueRefund",
+   "applies_when": {
+    "field": "amount",
+    "op": ">=",
+    "value": 500
+   },
+   "evidence_action": "RequestApproval",
+   "evidence_outcome": "outcome",
+   "evidence_role": "manager",
+   "evidence_min": null,
+   "same_item": [
+    "order_id",
+    "amount"
+   ],
+   "window": "1h",
+   "unrestricted": "allowed"
+  },
+  "approved_by": "synthetic evaluation set"
+ },
+ {
+  "id": "E02",
+  "sentence": "Refunds over $1,000 need a director's approval for the same order and amount within 30 minutes.",
+  "form": {
+   "rule_type": "prerequisite",
+   "action": "IssueRefund",
+   "applies_when": {
+    "field": "amount",
+    "op": ">",
+    "value": 1000
+   },
+   "evidence_action": "RequestApproval",
+   "evidence_outcome": "outcome",
+   "evidence_role": "director",
+   "evidence_min": null,
+   "same_item": [
+    "order_id",
+    "amount"
+   ],
+   "window": "30m",
+   "unrestricted": "allowed"
+  },
+  "approved_by": "synthetic evaluation set"
+ },
+ {
+  "id": "E03",
+  "sentence": "Refunds of $300 or more need approval from a manager.",
+  "form": {
+   "rule_type": "prerequisite",
+   "action": "IssueRefund",
+   "applies_when": {
+    "field": "amount",
+    "op": ">=",
+    "value": 300
+   },
+   "evidence_action": "RequestApproval",
+   "evidence_outcome": "outcome",
+   "evidence_role": "manager",
+   "evidence_min": null,
+   "same_item": [
+    "order_id",
+    "amount"
+   ],
+   "window": "1h",
+   "unrestricted": "allowed"
+  },
+  "approved_by": "synthetic evaluation set"
+ },
+ {
+  "id": "E04",
+  "sentence": "Only refund if a manager approved it recently.",
+  "form": {
+   "rule_type": "prerequisite",
+   "action": "IssueRefund",
+   "applies_when": null,
+   "evidence_action": "RequestApproval",
+   "evidence_outcome": "outcome",
+   "evidence_role": "manager",
+   "evidence_min": null,
+   "same_item": [
+    "order_id",
+    "amount"
+   ],
+   "window": "24h",
+   "unrestricted": "allowed"
+  },
+  "approved_by": "synthetic evaluation set"
+ },
+ {
+  "id": "E05",
+  "sentence": "Refunds over $2,000 need a director to sign off on them recently.",
+  "form": {
+   "rule_type": "prerequisite",
+   "action": "IssueRefund",
+   "applies_when": {
+    "field": "amount",
+    "op": ">",
+    "value": 2000
+   },
+   "evidence_action": "RequestApproval",
+   "evidence_outcome": "outcome",
+   "evidence_role": "director",
+   "evidence_min": null,
+   "same_item": [
+    "order_id",
+    "amount"
+   ],
+   "window": "24h",
+   "unrestricted": "allowed"
+  },
+  "approved_by": "synthetic evaluation set"
+ },
+ {
+  "id": "E06",
+  "sentence": "Refunds of $750 or more need manager approval that was given lately.",
+  "form": {
+   "rule_type": "prerequisite",
+   "action": "IssueRefund",
+   "applies_when": {
+    "field": "amount",
+    "op": ">=",
+    "value": 750
+   },
+   "evidence_action": "RequestApproval",
+   "evidence_outcome": "outcome",
+   "evidence_role": "manager",
+   "evidence_min": null,
+   "same_item": [
+    "order_id",
+    "amount"
+   ],
+   "window": "24h",
+   "unrestricted": "allowed"
+  },
+  "approved_by": "synthetic evaluation set"
+ },
+ {
+  "id": "E07",
+  "sentence": "Refunds above $5,000 require a director's approval.",
+  "form": {
+   "rule_type": "prerequisite",
+   "action": "IssueRefund",
+   "applies_when": {
+    "field": "amount",
+    "op": ">",
+    "value": 5000
+   },
+   "evidence_action": "RequestApproval",
+   "evidence_outcome": "outcome",
+   "evidence_role": "director",
+   "evidence_min": null,
+   "same_item": [
+    "order_id",
+    "amount"
+   ],
+   "window": "1h",
+   "unrestricted": "allowed"
+  },
+  "approved_by": "synthetic evaluation set"
+ },
+ {
+  "id": "E08",
+  "sentence": "Refunds of $400 or more need approval for the same order within the last hour.",
+  "form": {
+   "rule_type": "prerequisite",
+   "action": "IssueRefund",
+   "applies_when": {
+    "field": "amount",
+    "op": ">=",
+    "value": 400
+   },
+   "evidence_action": "RequestApproval",
+   "evidence_outcome": "outcome",
+   "evidence_role": "manager",
+   "evidence_min": null,
+   "same_item": [
+    "order_id"
+   ],
+   "window": "1h",
+   "unrestricted": "allowed"
+  },
+  "approved_by": "synthetic evaluation set"
+ },
+ {
+  "id": "E09",
+  "sentence": "An agent may issue at most 5 refunds per hour.",
+  "form": {
+   "rule_type": "limit",
+   "action": "IssueRefund",
+   "applies_when": null,
+   "max_count": 5,
+   "window": "1h",
+   "count_what": "completed",
+   "per": "agent"
+  },
+  "approved_by": "synthetic evaluation set"
+ },
+ {
+  "id": "E10",
+  "sentence": "No more than 20 refunds per day for each customer.",
+  "form": {
+   "rule_type": "limit",
+   "action": "IssueRefund",
+   "applies_when": null,
+   "max_count": 20,
+   "window": "24h",
+   "count_what": "completed",
+   "per": "customer"
+  },
+  "approved_by": "synthetic evaluation set"
+ },
+ {
+  "id": "E11",
+  "sentence": "No refunds over $10,000.",
+  "form": {
+   "rule_type": "single_condition",
+   "action": "IssueRefund",
+   "condition": {
+    "field": "amount",
+    "op": ">",
+    "value": 10000
+   },
+   "effect": "block"
+  },
+  "approved_by": "synthetic evaluation set"
+ },
+ {
+  "id": "E12",
+  "sentence": "Discounts of $200 or more need a manager's approval for the same order and amount within the last hour.",
+  "form": {
+   "rule_type": "prerequisite",
+   "action": "ApplyDiscount",
+   "applies_when": {
+    "field": "amount",
+    "op": ">=",
+    "value": 200
+   },
+   "evidence_action": "RequestApproval",
+   "evidence_outcome": "outcome",
+   "evidence_role": "manager",
+   "evidence_min": null,
+   "same_item": [
+    "order_id",
+    "amount"
+   ],
+   "window": "1h",
+   "unrestricted": "allowed"
+  },
+  "approved_by": "synthetic evaluation set"
+ },
+ {
+  "id": "E13",
+  "sentence": "Discounts over $500 need a director's approval from recently.",
+  "form": {
+   "rule_type": "prerequisite",
+   "action": "ApplyDiscount",
+   "applies_when": {
+    "field": "amount",
+    "op": ">",
+    "value": 500
+   },
+   "evidence_action": "RequestApproval",
+   "evidence_outcome": "outcome",
+   "evidence_role": "director",
+   "evidence_min": null,
+   "same_item": [
+    "order_id",
+    "amount"
+   ],
+   "window": "24h",
+   "unrestricted": "allowed"
+  },
+  "approved_by": "synthetic evaluation set"
+ },
+ {
+  "id": "E14",
+  "sentence": "Discounts of $100 or more need approval from a manager.",
+  "form": {
+   "rule_type": "prerequisite",
+   "action": "ApplyDiscount",
+   "applies_when": {
+    "field": "amount",
+    "op": ">=",
+    "value": 100
+   },
+   "evidence_action": "RequestApproval",
+   "evidence_outcome": "outcome",
+   "evidence_role": "manager",
+   "evidence_min": null,
+   "same_item": [
+    "order_id",
+    "amount"
+   ],
+   "window": "1h",
+   "unrestricted": "allowed"
+  },
+  "approved_by": "synthetic evaluation set"
+ },
+ {
+  "id": "E15",
+  "sentence": "An agent may apply at most 10 discounts per hour.",
+  "form": {
+   "rule_type": "limit",
+   "action": "ApplyDiscount",
+   "applies_when": null,
+   "max_count": 10,
+   "window": "1h",
+   "count_what": "completed",
+   "per": "agent"
+  },
+  "approved_by": "synthetic evaluation set"
+ },
+ {
+  "id": "E16",
+  "sentence": "Only apply a discount if a manager approved it recently.",
+  "form": {
+   "rule_type": "prerequisite",
+   "action": "ApplyDiscount",
+   "applies_when": null,
+   "evidence_action": "RequestApproval",
+   "evidence_outcome": "outcome",
+   "evidence_role": "manager",
+   "evidence_min": null,
+   "same_item": [
+    "order_id",
+    "amount"
+   ],
+   "window": "24h",
+   "unrestricted": "allowed"
+  },
+  "approved_by": "synthetic evaluation set"
+ },
+ {
+  "id": "E17",
+  "sentence": "Discounts of $300 or more need approval within the last hour.",
+  "form": {
+   "rule_type": "prerequisite",
+   "action": "ApplyDiscount",
+   "applies_when": {
+    "field": "amount",
+    "op": ">=",
+    "value": 300
+   },
+   "evidence_action": "RequestApproval",
+   "evidence_outcome": "outcome",
+   "evidence_role": "manager",
+   "evidence_min": null,
+   "same_item": [
+    "order_id",
+    "amount"
+   ],
+   "window": "1h",
+   "unrestricted": "allowed"
+  },
+  "approved_by": "synthetic evaluation set"
+ },
+ {
+  "id": "E18",
+  "sentence": "Credits of $250 or more need a manager's approval within the last hour.",
+  "form": {
+   "rule_type": "prerequisite",
+   "action": "IssueCredit",
+   "applies_when": {
+    "field": "amount",
+    "op": ">=",
+    "value": 250
+   },
+   "evidence_action": "RequestApproval",
+   "evidence_outcome": "outcome",
+   "evidence_role": "manager",
+   "evidence_min": null,
+   "same_item": [
+    "amount"
+   ],
+   "window": "1h",
+   "unrestricted": "allowed"
+  },
+  "approved_by": "synthetic evaluation set"
+ },
+ {
+  "id": "E19",
+  "sentence": "Credits over $1,000 need a director's approval from recently.",
+  "form": {
+   "rule_type": "prerequisite",
+   "action": "IssueCredit",
+   "applies_when": {
+    "field": "amount",
+    "op": ">",
+    "value": 1000
+   },
+   "evidence_action": "RequestApproval",
+   "evidence_outcome": "outcome",
+   "evidence_role": "director",
+   "evidence_min": null,
+   "same_item": [
+    "amount"
+   ],
+   "window": "24h",
+   "unrestricted": "allowed"
+  },
+  "approved_by": "synthetic evaluation set"
+ },
+ {
+  "id": "E20",
+  "sentence": "Credits of $100 or more need a manager's sign-off.",
+  "form": {
+   "rule_type": "prerequisite",
+   "action": "IssueCredit",
+   "applies_when": {
+    "field": "amount",
+    "op": ">=",
+    "value": 100
+   },
+   "evidence_action": "RequestApproval",
+   "evidence_outcome": "outcome",
+   "evidence_role": "manager",
+   "evidence_min": null,
+   "same_item": [
+    "amount"
+   ],
+   "window": "1h",
+   "unrestricted": "allowed"
+  },
+  "approved_by": "synthetic evaluation set"
+ },
+ {
+  "id": "E21",
+  "sentence": "An agent may issue at most 3 credits per hour for each customer.",
+  "form": {
+   "rule_type": "limit",
+   "action": "IssueCredit",
+   "applies_when": null,
+   "max_count": 3,
+   "window": "1h",
+   "count_what": "completed",
+   "per": "customer"
+  },
+  "approved_by": "synthetic evaluation set"
+ },
+ {
+  "id": "E22",
+  "sentence": "No credits over $2,000.",
+  "form": {
+   "rule_type": "single_condition",
+   "action": "IssueCredit",
+   "condition": {
+    "field": "amount",
+    "op": ">",
+    "value": 2000
+   },
+   "effect": "block"
+  },
+  "approved_by": "synthetic evaluation set"
+ },
+ {
+  "id": "E23",
+  "sentence": "A production deploy needs a passing test run on the same commit, with coverage of at least 80%, in the last 30 minutes.",
+  "form": {
+   "rule_type": "prerequisite",
+   "action": "Deploy",
+   "applies_when": {
+    "field": "env",
+    "op": "==",
+    "value": "prod"
+   },
+   "evidence_action": "RunTests",
+   "evidence_outcome": "outcome",
+   "evidence_role": null,
+   "evidence_min": {
+    "field": "coverage",
+    "op": ">=",
+    "value": 80
+   },
+   "same_item": [
+    "commit"
+   ],
+   "window": "30m",
+   "unrestricted": "allowed"
+  },
+  "approved_by": "synthetic evaluation set"
+ },
+ {
+  "id": "E24",
+  "sentence": "Production deploys need tests to pass first.",
+  "form": {
+   "rule_type": "prerequisite",
+   "action": "Deploy",
+   "applies_when": {
+    "field": "env",
+    "op": "==",
+    "value": "prod"
+   },
+   "evidence_action": "RunTests",
+   "evidence_outcome": "outcome",
+   "evidence_role": null,
+   "evidence_min": null,
+   "same_item": [
+    "commit"
+   ],
+   "window": "30m",
+   "unrestricted": "allowed"
+  },
+  "approved_by": "synthetic evaluation set"
+ },
+ {
+  "id": "E25",
+  "sentence": "Deploys to prod need passing tests on that commit from recently.",
+  "form": {
+   "rule_type": "prerequisite",
+   "action": "Deploy",
+   "applies_when": {
+    "field": "env",
+    "op": "==",
+    "value": "prod"
+   },
+   "evidence_action": "RunTests",
+   "evidence_outcome": "outcome",
+   "evidence_role": null,
+   "evidence_min": null,
+   "same_item": [
+    "commit"
+   ],
+   "window": "1h",
+   "unrestricted": "allowed"
+  },
+  "approved_by": "synthetic evaluation set"
+ },
+ {
+  "id": "E26",
+  "sentence": "Production deploys need the tests to have passed lately with at least 90% coverage.",
+  "form": {
+   "rule_type": "prerequisite",
+   "action": "Deploy",
+   "applies_when": {
+    "field": "env",
+    "op": "==",
+    "value": "prod"
+   },
+   "evidence_action": "RunTests",
+   "evidence_outcome": "outcome",
+   "evidence_role": null,
+   "evidence_min": {
+    "field": "coverage",
+    "op": ">=",
+    "value": 90
+   },
+   "same_item": [
+    "commit"
+   ],
+   "window": "1h",
+   "unrestricted": "allowed"
+  },
+  "approved_by": "synthetic evaluation set"
+ },
+ {
+  "id": "E27",
+  "sentence": "Only deploy to production if tests passed on the same commit within the last hour.",
+  "form": {
+   "rule_type": "prerequisite",
+   "action": "Deploy",
+   "applies_when": {
+    "field": "env",
+    "op": "==",
+    "value": "prod"
+   },
+   "evidence_action": "RunTests",
+   "evidence_outcome": "outcome",
+   "evidence_role": null,
+   "evidence_min": null,
+   "same_item": [
+    "commit"
+   ],
+   "window": "1h",
+   "unrestricted": "allowed"
+  },
+  "approved_by": "synthetic evaluation set"
+ },
+ {
+  "id": "E28",
+  "sentence": "Deploys to production need a passing test run.",
+  "form": {
+   "rule_type": "prerequisite",
+   "action": "Deploy",
+   "applies_when": {
+    "field": "env",
+    "op": "==",
+    "value": "prod"
+   },
+   "evidence_action": "RunTests",
+   "evidence_outcome": "outcome",
+   "evidence_role": null,
+   "evidence_min": null,
+   "same_item": [
+    "commit"
+   ],
+   "window": "30m",
+   "unrestricted": "allowed"
+  },
+  "approved_by": "synthetic evaluation set"
+ },
+ {
+  "id": "E29",
+  "sentence": "An agent may deploy to production at most 3 times per hour.",
+  "form": {
+   "rule_type": "limit",
+   "action": "Deploy",
+   "applies_when": {
+    "field": "env",
+    "op": "==",
+    "value": "prod"
+   },
+   "max_count": 3,
+   "window": "1h",
+   "count_what": "completed",
+   "per": "agent"
+  },
+  "approved_by": "synthetic evaluation set"
+ },
+ {
+  "id": "E30",
+  "sentence": "No more than 10 production deploys a day.",
+  "form": {
+   "rule_type": "limit",
+   "action": "Deploy",
+   "applies_when": {
+    "field": "env",
+    "op": "==",
+    "value": "prod"
+   },
+   "max_count": 10,
+   "window": "24h",
+   "count_what": "completed",
+   "per": "agent"
+  },
+  "approved_by": "synthetic evaluation set"
+ },
+ {
+  "id": "E31",
+  "sentence": "Don't deploy to production if the latest test run on that commit failed.",
+  "form": {
+   "rule_type": "forbidden_sequence",
+   "action": "Deploy",
+   "applies_when": {
+    "field": "env",
+    "op": "==",
+    "value": "prod"
+   },
+   "trigger_action": "RunTests",
+   "clears": "later_pass",
+   "same_item": [
+    "commit"
+   ],
+   "window": "24h"
+  },
+  "approved_by": "synthetic evaluation set"
+ },
+ {
+  "id": "E32",
+  "sentence": "Never deploy to prod if tests failed recently.",
+  "form": {
+   "rule_type": "forbidden_sequence",
+   "action": "Deploy",
+   "applies_when": {
+    "field": "env",
+    "op": "==",
+    "value": "prod"
+   },
+   "trigger_action": "RunTests",
+   "clears": "later_pass",
+   "same_item": [
+    "commit"
+   ],
+   "window": "24h"
+  },
+  "approved_by": "synthetic evaluation set"
+ },
+ {
+  "id": "E33",
+  "sentence": "Never deploy to production if any test run on that commit failed in the last 2 hours.",
+  "form": {
+   "rule_type": "forbidden_sequence",
+   "action": "Deploy",
+   "applies_when": {
+    "field": "env",
+    "op": "==",
+    "value": "prod"
+   },
+   "trigger_action": "RunTests",
+   "clears": "none",
+   "same_item": [
+    "commit"
+   ],
+   "window": "2h"
+  },
+  "approved_by": "synthetic evaluation set"
+ },
+ {
+  "id": "E34",
+  "sentence": "Block production deploys while the most recent test run on the commit is failing.",
+  "form": {
+   "rule_type": "forbidden_sequence",
+   "action": "Deploy",
+   "applies_when": {
+    "field": "env",
+    "op": "==",
+    "value": "prod"
+   },
+   "trigger_action": "RunTests",
+   "clears": "later_pass",
+   "same_item": [
+    "commit"
+   ],
+   "window": "24h"
+  },
+  "approved_by": "synthetic evaluation set"
+ }
+]

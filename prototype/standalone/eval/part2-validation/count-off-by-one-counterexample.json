@@ -1,0 +1,100 @@
+{
+  "form": {
+    "rule_type": "limit",
+    "action": "IssueRefund",
+    "applies_when": null,
+    "max_count": 1,
+    "window": "73m",
+    "count_what": "completed",
+    "per": "customer"
+  },
+  "case": {
+    "history": [
+      {
+        "time": 1999992,
+        "action": "RequestApproval",
+        "kind": "request",
+        "input": {
+          "order_id": "order-3",
+          "amount": 4
+        },
+        "output": null,
+        "request_id": "r0"
+      },
+      {
+        "time": 1999993,
+        "action": "RequestApproval",
+        "kind": "request",
+        "input": {
+          "order_id": "order-3",
+          "amount": 1
+        },
+        "output": null,
+        "request_id": "r1"
+      },
+      {
+        "time": 1999994,
+        "action": "IssueRefund",
+        "kind": "request",
+        "input": {
+          "order_id": "order-1",
+          "amount": 2,
+          "customer": "customer-1"
+        },
+        "output": null,
+        "request_id": "r2"
+      },
+      {
+        "time": 1999997,
+        "action": "RequestApproval",
+        "kind": "request",
+        "input": {
+          "order_id": "order-4",
+          "amount": 3
+        },
+        "output": null,
+        "request_id": "r3"
+      },
+      {
+        "time": 1999998,
+        "action": "IssueRefund",
+        "kind": "request",
+        "input": {
+          "order_id": "order-2",
+          "amount": 0,
+          "customer": "customer-2"
+        },
+        "output": null,
+        "request_id": "r4"
+      },
+      {
+        "time": 1999999,
+        "action": "IssueRefund",
+        "kind": "response",
+        "input": {
+          "order_id": "order-2",
+          "amount": 0,
+          "customer": "customer-2"
+        },
+        "output": {
+          "refund_id": "refund-5"
+        },
+        "request_id": "r4"
+      }
+    ],
+    "request": {
+      "time": 2000000,
+      "action": "IssueRefund",
+      "kind": "request",
+      "input": {
+        "order_id": "order-2",
+        "customer": "customer-2",
+        "amount": 2
+      },
+      "output": null,
+      "request_id": "current"
+    }
+  },
+  "expected_allow": false,
+  "reason": "With a maximum of one completed refund, one earlier completion exhausts the quota for the next refund."
+}

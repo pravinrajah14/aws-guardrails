@@ -1,0 +1,9 @@
+{
+  "sentence": "Allow a refund attempt only when the agent has at most three attempts in the rolling 60 minutes ending now, including the cutoff, all outcomes, and this attempt.",
+  "scope": {
+    "organization": "synthetic-public-demo",
+    "environment": "production"
+  },
+  "as_of": "2026-11-29T12:00:00Z",
+  "sources": []
+}

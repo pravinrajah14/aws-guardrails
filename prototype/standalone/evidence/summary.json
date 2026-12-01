@@ -1,0 +1,162 @@
+{
+  "paired": {
+    "arms": {
+      "baseline": {
+        "cases": 14,
+        "resolvable": 8,
+        "proposals_for_confirmation": 4,
+        "correct_proposals": 2,
+        "incorrect_proposals": 2,
+        "unresolvable_proposed": 2,
+        "errors": 0,
+        "released_policies": 0,
+        "protocol": {
+          "label": "baseline extraction comparison; E01-E06 independently authored by expert subagent before implementation; seen during design, not a blind holdout. C02/C07/C08/F02 are exposed prior regressions. N01-N04 main-agent-authored negative controls before inference.",
+          "cases": 14,
+          "reference_probe_sanity_checks": 48,
+          "budget": "One existing local Qwen2.5 7B chat call per proposal; seed 7, temperature 0, 1000 generated tokens, 8192 context. No retries.",
+          "release_disabled": true,
+          "human_confirmation": "Not simulated or inferred from hidden labels. Only proposal correctness is scored.",
+          "isolation": "Each subprocess receives only its public request and frozen implementation. Answers remain outside the worker workspace until every output is sealed.",
+          "qualification": "AI-authored synthetic cases, one repetition, not a real-user study or comparison against AWS. The coordinator checks fixed reference labels before inference without changing them.",
+          "comparison_arm": "baseline",
+          "scoring": "Both generation arms seal before either frozen scorer loads evaluation answers. Authored fields plus probes and bounded checks; no human approval simulated.",
+          "dataset": "E01-E06 independently authored by expert subagent before implementation; seen during design, not a blind holdout. C02/C07/C08/F02 are exposed prior regressions. N01-N04 main-agent-authored negative controls before inference."
+        }
+      },
+      "focused": {
+        "cases": 14,
+        "resolvable": 8,
+        "proposals_for_confirmation": 6,
+        "correct_proposals": 6,
+        "incorrect_proposals": 0,
+        "unresolvable_proposed": 0,
+        "errors": 0,
+        "released_policies": 0,
+        "protocol": {
+          "label": "focused extraction comparison; E01-E06 independently authored by expert subagent before implementation; seen during design, not a blind holdout. C02/C07/C08/F02 are exposed prior regressions. N01-N04 main-agent-authored negative controls before inference.",
+          "cases": 14,
+          "reference_probe_sanity_checks": 48,
+          "budget": "One existing local Qwen2.5 7B chat call per proposal; seed 7, temperature 0, 1000 generated tokens, 8192 context. No retries.",
+          "release_disabled": true,
+          "human_confirmation": "Not simulated or inferred from hidden labels. Only proposal correctness is scored.",
+          "isolation": "Each subprocess receives only its public request and frozen implementation. Answers remain outside the worker workspace until every output is sealed.",
+          "qualification": "AI-authored synthetic cases, one repetition, not a real-user study or comparison against AWS. The coordinator checks fixed reference labels before inference without changing them.",
+          "comparison_arm": "focused",
+          "scoring": "Both generation arms seal before either frozen scorer loads evaluation answers. Authored fields plus probes and bounded checks; no human approval simulated.",
+          "dataset": "E01-E06 independently authored by expert subagent before implementation; seen during design, not a blind holdout. C02/C07/C08/F02 are exposed prior regressions. N01-N04 main-agent-authored negative controls before inference."
+        }
+      },
+      "generic_replay": {
+        "cases": 14,
+        "resolvable": 8,
+        "proposals_for_confirmation": 2,
+        "correct_proposals": 2,
+        "incorrect_proposals": 0,
+        "unresolvable_proposed": 0,
+        "errors": 0,
+        "released_policies": 0,
+        "protocol": {
+          "label": "focused extraction comparison; E01-E06 independently authored by expert subagent before implementation; seen during design, not a blind holdout. C02/C07/C08/F02 are exposed prior regressions. N01-N04 main-agent-authored negative controls before inference.",
+          "cases": 14,
+          "reference_probe_sanity_checks": 48,
+          "budget": "One existing local Qwen2.5 7B chat call per proposal; seed 7, temperature 0, 1000 generated tokens, 8192 context. No retries.",
+          "release_disabled": true,
+          "human_confirmation": "Not simulated or inferred from hidden labels. Only proposal correctness is scored.",
+          "isolation": "Each subprocess receives only its public request and frozen implementation. Answers remain outside the worker workspace until every output is sealed.",
+          "qualification": "AI-authored synthetic cases, one repetition, not a real-user study or comparison against AWS. The coordinator checks fixed reference labels before inference without changing them.",
+          "comparison_arm": "focused",
+          "scoring": "Both generation arms seal before either frozen scorer loads evaluation answers. Authored fields plus probes and bounded checks; no human approval simulated.",
+          "dataset": "E01-E06 independently authored by expert subagent before implementation; seen during design, not a blind holdout. C02/C07/C08/F02 are exposed prior regressions. N01-N04 main-agent-authored negative controls before inference."
+        },
+        "generation": "Zero-call replay of sealed baseline extractions through the frozen new review gate; no re-drafting."
+      }
+    },
+    "new_correct": 5,
+    "lost_correct": 1,
+    "usage": {
+      "baseline": {
+        "chat_calls": 14,
+        "generated_tokens": 3759,
+        "model_seconds": 170.26241666491842
+      },
+      "focused": {
+        "chat_calls": 14,
+        "generated_tokens": 3862,
+        "model_seconds": 173.6028348299442
+      },
+      "generic_replay": {
+        "chat_calls": 0,
+        "generated_tokens": 0,
+        "model_seconds": 0
+      }
+    },
+    "prompt_net_gain": 4,
+    "gate_net_gain": 0,
+    "release_disabled": true,
+    "released_policies": 0,
+    "dataset": "E01-E06 independently authored by expert subagent before implementation; seen during design, not a blind holdout. C02/C07/C08/F02 are exposed prior regressions. N01-N04 main-agent-authored negative controls before inference.",
+    "limits": "One repetition; AI-authored predeclared synthetic cases; see dataset for authorship and prior exposure. No real-user or AWS superiority claim. Same installed Qwen2.5 7B, same one-call/1000-token/8192-context budget and fixed seed per arm. Warm-cache timings are descriptive, not a latency benchmark."
+  },
+  "final_replay": {
+    "cases": 14,
+    "resolvable": 8,
+    "proposals_for_confirmation": 8,
+    "correct_proposals": 8,
+    "incorrect_proposals": 0,
+    "unresolvable_proposed": 0,
+    "errors": 0,
+    "released_policies": 0,
+    "protocol": {
+      "label": "Posthoc gate replay of the focused arm on 14 exposed cases after two false-abstention repairs. No fresh generation or blind holdout claim.",
+      "cases": 14,
+      "reference_probe_sanity_checks": 48,
+      "budget": "One existing local Qwen2.5 7B chat call per proposal; seed 7, temperature 0, 1000 generated tokens, 8192 context. No retries.",
+      "release_disabled": true,
+      "human_confirmation": "Not simulated or inferred from hidden labels. Only proposal correctness is scored.",
+      "isolation": "Each subprocess receives only its public request and frozen implementation. Answers remain outside the worker workspace until every output is sealed.",
+      "qualification": "AI-authored synthetic cases, one repetition, not a real-user study or comparison against AWS. The coordinator checks fixed reference labels before inference without changing them."
+    }
+  },
+  "fresh_followup": {
+    "cases": 2,
+    "resolvable": 2,
+    "proposals_for_confirmation": 2,
+    "correct_proposals": 2,
+    "incorrect_proposals": 0,
+    "unresolvable_proposed": 0,
+    "errors": 0,
+    "released_policies": 0,
+    "protocol": {
+      "label": "Exposed E01/E04 posthoc follow-up with fresh generation after literal parser repairs; not independent holdout.",
+      "cases": 2,
+      "reference_probe_sanity_checks": 13,
+      "budget": "One existing local Qwen2.5 7B chat call per proposal; seed 7, temperature 0, 1000 generated tokens, 8192 context. No retries.",
+      "release_disabled": true,
+      "human_confirmation": "Not simulated or inferred from hidden labels. Only proposal correctness is scored.",
+      "isolation": "Each subprocess receives only its public request and frozen implementation. Answers remain outside the worker workspace until every output is sealed.",
+      "qualification": "AI-authored synthetic cases, one repetition, not a real-user study or comparison against AWS. The coordinator checks fixed reference labels before inference without changing them."
+    }
+  },
+  "regression36": {
+    "cases": 36,
+    "resolvable": 24,
+    "proposals_for_confirmation": 16,
+    "correct_proposals": 16,
+    "incorrect_proposals": 0,
+    "unresolvable_proposed": 0,
+    "errors": 0,
+    "released_policies": 0,
+    "protocol": {
+      "label": "36 exposed historical drafts, reconstructed from sealed raw extractions. Eight approval-focused, four focused controls, 24 generic drafts. No fresh generation or blind holdout claim.",
+      "cases": 36,
+      "reference_probe_sanity_checks": 104,
+      "budget": "One existing local Qwen2.5 7B chat call per proposal; seed 7, temperature 0, 1000 generated tokens, 8192 context. No retries.",
+      "release_disabled": true,
+      "human_confirmation": "Not simulated or inferred from hidden labels. Only proposal correctness is scored.",
+      "isolation": "Each subprocess receives only its public request and frozen implementation. Answers remain outside the worker workspace until every output is sealed.",
+      "qualification": "AI-authored synthetic cases, one repetition, not a real-user study or comparison against AWS. The coordinator checks fixed reference labels before inference without changing them."
+    }
+  },
+  "validation": "eval/standalone/20261201T001741Z-ad9c4613/summary.json"
+}

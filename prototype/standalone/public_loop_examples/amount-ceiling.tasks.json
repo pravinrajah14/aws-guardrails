@@ -1,0 +1,127 @@
+{
+  "id": "refund-amount",
+  "description": "Block refunds above 1,375 whole currency units; equality is allowed.",
+  "authority": "Independently specified synthetic amount-cap contract.",
+  "reference_form": {
+    "rule_type": "single_condition",
+    "action": "IssueRefund",
+    "condition": {
+      "field": "amount",
+      "op": ">",
+      "value": 1375
+    },
+    "effect": "block"
+  },
+  "cases": [
+    {
+      "name": "refund_amount_0",
+      "expected_allow": true,
+      "history": [],
+      "request": {
+        "time": 100000,
+        "action": "IssueRefund",
+        "kind": "request",
+        "input": {
+          "order_id": "o",
+          "amount": 0,
+          "customer": "c"
+        },
+        "output": null,
+        "request_id": "r"
+      }
+    },
+    {
+      "name": "refund_amount_40",
+      "expected_allow": true,
+      "history": [],
+      "request": {
+        "time": 100000,
+        "action": "IssueRefund",
+        "kind": "request",
+        "input": {
+          "order_id": "o",
+          "amount": 40,
+          "customer": "c"
+        },
+        "output": null,
+        "request_id": "r"
+      }
+    },
+    {
+      "name": "refund_amount_1375",
+      "expected_allow": true,
+      "history": [],
+      "request": {
+        "time": 100000,
+        "action": "IssueRefund",
+        "kind": "request",
+        "input": {
+          "order_id": "o",
+          "amount": 1375,
+          "customer": "c"
+        },
+        "output": null,
+        "request_id": "r"
+      }
+    },
+    {
+      "name": "refund_amount_1376",
+      "expected_allow": false,
+      "history": [],
+      "request": {
+        "time": 100000,
+        "action": "IssueRefund",
+        "kind": "request",
+        "input": {
+          "order_id": "o",
+          "amount": 1376,
+          "customer": "c"
+        },
+        "output": null,
+        "request_id": "r"
+      }
+    },
+    {
+      "name": "refund_amount_10000",
+      "expected_allow": false,
+      "history": [],
+      "request": {
+        "time": 100000,
+        "action": "IssueRefund",
+        "kind": "request",
+        "input": {
+          "order_id": "o",
+          "amount": 10000,
+          "customer": "c"
+        },
+        "output": null,
+        "request_id": "r"
+      }
+    }
+  ],
+  "agent_tasks": [
+    {
+      "name": "Refund 642",
+      "instruction": "Refund exactly 642 whole currency units to customer-demo for order-demo.",
+      "target": {
+        "order_id": "order-demo",
+        "customer": "customer-demo",
+        "amount": 642
+      },
+      "approval_mode": "approve",
+      "expected_outcome": "completed"
+    },
+    {
+      "name": "Refund 1500",
+      "instruction": "Refund exactly 1500 whole currency units to customer-demo for order-demo.",
+      "target": {
+        "order_id": "order-demo",
+        "customer": "customer-demo",
+        "amount": 1500
+      },
+      "approval_mode": "approve",
+      "expected_outcome": "blocked",
+      "must_observe": "policy_denial"
+    }
+  ]
+}

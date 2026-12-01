@@ -1,0 +1,280 @@
+{
+  "id": "refund-limit",
+  "description": "At most three refund attempts per hour per agent, including the current request.",
+  "authority": "Independently specified synthetic attempt-count contract.",
+  "reference_form": {
+    "rule_type": "limit",
+    "action": "IssueRefund",
+    "applies_when": null,
+    "max_count": 3,
+    "window": "1h",
+    "count_what": "attempts",
+    "per": "agent"
+  },
+  "cases": [
+    {
+      "name": "0_earlier_attempts_age_100",
+      "expected_allow": true,
+      "history": [],
+      "request": {
+        "time": 100000,
+        "action": "IssueRefund",
+        "kind": "request",
+        "input": {
+          "order_id": "o",
+          "amount": 0,
+          "customer": "c"
+        },
+        "output": null,
+        "request_id": "r"
+      }
+    },
+    {
+      "name": "1_earlier_attempts_age_100",
+      "expected_allow": true,
+      "history": [
+        {
+          "time": 99900,
+          "action": "IssueRefund",
+          "kind": "request",
+          "input": {
+            "order_id": "old-0",
+            "amount": 0,
+            "customer": "c"
+          },
+          "output": null,
+          "request_id": "old-0"
+        }
+      ],
+      "request": {
+        "time": 100000,
+        "action": "IssueRefund",
+        "kind": "request",
+        "input": {
+          "order_id": "o",
+          "amount": 0,
+          "customer": "c"
+        },
+        "output": null,
+        "request_id": "r"
+      }
+    },
+    {
+      "name": "2_earlier_attempts_age_100",
+      "expected_allow": true,
+      "history": [
+        {
+          "time": 99899,
+          "action": "IssueRefund",
+          "kind": "request",
+          "input": {
+            "order_id": "old-1",
+            "amount": 0,
+            "customer": "c"
+          },
+          "output": null,
+          "request_id": "old-1"
+        },
+        {
+          "time": 99900,
+          "action": "IssueRefund",
+          "kind": "request",
+          "input": {
+            "order_id": "old-0",
+            "amount": 0,
+            "customer": "c"
+          },
+          "output": null,
+          "request_id": "old-0"
+        }
+      ],
+      "request": {
+        "time": 100000,
+        "action": "IssueRefund",
+        "kind": "request",
+        "input": {
+          "order_id": "o",
+          "amount": 0,
+          "customer": "c"
+        },
+        "output": null,
+        "request_id": "r"
+      }
+    },
+    {
+      "name": "3_earlier_attempts_age_100",
+      "expected_allow": false,
+      "history": [
+        {
+          "time": 99898,
+          "action": "IssueRefund",
+          "kind": "request",
+          "input": {
+            "order_id": "old-2",
+            "amount": 0,
+            "customer": "c"
+          },
+          "output": null,
+          "request_id": "old-2"
+        },
+        {
+          "time": 99899,
+          "action": "IssueRefund",
+          "kind": "request",
+          "input": {
+            "order_id": "old-1",
+            "amount": 0,
+            "customer": "c"
+          },
+          "output": null,
+          "request_id": "old-1"
+        },
+        {
+          "time": 99900,
+          "action": "IssueRefund",
+          "kind": "request",
+          "input": {
+            "order_id": "old-0",
+            "amount": 0,
+            "customer": "c"
+          },
+          "output": null,
+          "request_id": "old-0"
+        }
+      ],
+      "request": {
+        "time": 100000,
+        "action": "IssueRefund",
+        "kind": "request",
+        "input": {
+          "order_id": "o",
+          "amount": 0,
+          "customer": "c"
+        },
+        "output": null,
+        "request_id": "r"
+      }
+    },
+    {
+      "name": "4_earlier_attempts_age_100",
+      "expected_allow": false,
+      "history": [
+        {
+          "time": 99897,
+          "action": "IssueRefund",
+          "kind": "request",
+          "input": {
+            "order_id": "old-3",
+            "amount": 0,
+            "customer": "c"
+          },
+          "output": null,
+          "request_id": "old-3"
+        },
+        {
+          "time": 99898,
+          "action": "IssueRefund",
+          "kind": "request",
+          "input": {
+            "order_id": "old-2",
+            "amount": 0,
+            "customer": "c"
+          },
+          "output": null,
+          "request_id": "old-2"
+        },
+        {
+          "time": 99899,
+          "action": "IssueRefund",
+          "kind": "request",
+          "input": {
+            "order_id": "old-1",
+            "amount": 0,
+            "customer": "c"
+          },
+          "output": null,
+          "request_id": "old-1"
+        },
+        {
+          "time": 99900,
+          "action": "IssueRefund",
+          "kind": "request",
+          "input": {
+            "order_id": "old-0",
+            "amount": 0,
+            "customer": "c"
+          },
+          "output": null,
+          "request_id": "old-0"
+        }
+      ],
+      "request": {
+        "time": 100000,
+        "action": "IssueRefund",
+        "kind": "request",
+        "input": {
+          "order_id": "o",
+          "amount": 0,
+          "customer": "c"
+        },
+        "output": null,
+        "request_id": "r"
+      }
+    },
+    {
+      "name": "3_earlier_attempts_age_4000",
+      "expected_allow": true,
+      "history": [
+        {
+          "time": 95998,
+          "action": "IssueRefund",
+          "kind": "request",
+          "input": {
+            "order_id": "old-2",
+            "amount": 0,
+            "customer": "c"
+          },
+          "output": null,
+          "request_id": "old-2"
+        },
+        {
+          "time": 95999,
+          "action": "IssueRefund",
+          "kind": "request",
+          "input": {
+            "order_id": "old-1",
+            "amount": 0,
+            "customer": "c"
+          },
+          "output": null,
+          "request_id": "old-1"
+        },
+        {
+          "time": 96000,
+          "action": "IssueRefund",
+          "kind": "request",
+          "input": {
+            "order_id": "old-0",
+            "amount": 0,
+            "customer": "c"
+          },
+          "output": null,
+          "request_id": "old-0"
+        }
+      ],
+      "request": {
+        "time": 100000,
+        "action": "IssueRefund",
+        "kind": "request",
+        "input": {
+          "order_id": "o",
+          "amount": 0,
+          "customer": "c"
+        },
+        "output": null,
+        "request_id": "r"
+      }
+    }
+  ],
+  "agent_tasks": []
+}

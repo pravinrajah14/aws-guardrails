@@ -1,0 +1,136 @@
+{
+  "sentence": "Refunds need a successful manager approval response for the same order, no more than one hour old, with the actual approved amount exactly equal to the refund amount.",
+  "scope": {
+    "organization": "synthetic-public-demo",
+    "environment": "production"
+  },
+  "as_of": "2026-11-29T12:00:00Z",
+  "sources": [
+    {
+      "id": "synthetic-manager-approval-rule-v2",
+      "source_id": "synthetic-ops-handbook",
+      "version": "2",
+      "kind": "requirement",
+      "organization": "synthetic-public-demo",
+      "environment": "production",
+      "schema_version": "80c21e9fb828de4ec73fb80469c9d2fddd3a1cfcfc78204961aa5cde73980a2f",
+      "review_status": "approved",
+      "approved_by": "synthetic policy curator",
+      "effective_from": "2026-01-01T00:00:00Z",
+      "effective_until": null,
+      "title": "Synthetic refund approval requirement",
+      "applies_to": {
+        "rule_type": "prerequisite",
+        "action": "IssueRefund"
+      },
+      "cues": {},
+      "values": {
+        "evidence_outcome": "outcome",
+        "evidence_role": "manager",
+        "evidence_min": null,
+        "same_item": [
+          "order_id"
+        ],
+        "evidence_bindings": {
+          "approved_amount": "amount"
+        },
+        "window": "1h",
+        "unrestricted": "allowed"
+      },
+      "checks": [
+        {
+          "id": "synthetic-approved-matching-approval",
+          "case": {
+            "history": [
+              {
+                "time": 99900,
+                "action": "RequestApproval",
+                "kind": "request",
+                "input": {
+                  "order_id": "synthetic-order-1",
+                  "amount": 40
+                },
+                "output": null,
+                "request_id": "synthetic-approval-1"
+              },
+              {
+                "time": 99901,
+                "action": "RequestApproval",
+                "kind": "response",
+                "input": {
+                  "order_id": "synthetic-order-1",
+                  "amount": 40
+                },
+                "output": {
+                  "approved": true,
+                  "approver_role": "manager",
+                  "approved_amount": 40
+                },
+                "request_id": "synthetic-approval-1"
+              }
+            ],
+            "request": {
+              "time": 100000,
+              "action": "IssueRefund",
+              "kind": "request",
+              "input": {
+                "order_id": "synthetic-order-1",
+                "customer": "synthetic-customer-1",
+                "amount": 40
+              },
+              "output": null,
+              "request_id": "synthetic-refund-1"
+            }
+          },
+          "expected_allow": true
+        },
+        {
+          "id": "synthetic-approved-rejected-approval",
+          "case": {
+            "history": [
+              {
+                "time": 99900,
+                "action": "RequestApproval",
+                "kind": "request",
+                "input": {
+                  "order_id": "synthetic-order-2",
+                  "amount": 40
+                },
+                "output": null,
+                "request_id": "synthetic-approval-2"
+              },
+              {
+                "time": 99901,
+                "action": "RequestApproval",
+                "kind": "response",
+                "input": {
+                  "order_id": "synthetic-order-2",
+                  "amount": 40
+                },
+                "output": {
+                  "approved": false,
+                  "approver_role": "manager",
+                  "approved_amount": 40
+                },
+                "request_id": "synthetic-approval-2"
+              }
+            ],
+            "request": {
+              "time": 100000,
+              "action": "IssueRefund",
+              "kind": "request",
+              "input": {
+                "order_id": "synthetic-order-2",
+                "customer": "synthetic-customer-1",
+                "amount": 40
+              },
+              "output": null,
+              "request_id": "synthetic-refund-2"
+            }
+          },
+          "expected_allow": false
+        }
+      ]
+    }
+  ]
+}

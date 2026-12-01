@@ -1,0 +1,147 @@
+namespace Drupe {
+  type ApplyDiscountInput = {
+    amount: Long,
+    customer: String,
+    order_id: String
+  };
+
+  type ApplyDiscountOutput = {
+    discount_id: String
+  };
+
+  type DeployInput = {
+    commit: String,
+    env: String
+  };
+
+  type DeployOutput = {
+    ok: Bool
+  };
+
+  type IssueCreditInput = {
+    amount: Long,
+    customer: String
+  };
+
+  type IssueCreditOutput = {
+    credit_id: String
+  };
+
+  type IssueRefundInput = {
+    amount: Long,
+    customer: String,
+    order_id: String
+  };
+
+  type IssueRefundOutput = {
+    refund_id: String
+  };
+
+  type RequestApprovalInput = {
+    amount: Long,
+    order_id: String
+  };
+
+  type RequestApprovalOutput = {
+    approved: Bool,
+    approved_amount: Long,
+    approver_role: String
+  };
+
+  type RunTestsInput = {
+    commit: String
+  };
+
+  type RunTestsOutput = {
+    coverage: Long,
+    passed: Bool
+  };
+
+  type SystemContext = {
+    now: datetime
+  };
+
+  entity Gateway;
+
+  entity User;
+
+  action "ApplyDiscount" in [Action::"CallTool"] appliesTo {
+    principal: [User],
+    resource: [Gateway],
+    context: {
+      input: ApplyDiscountInput,
+      output?: ApplyDiscountOutput,
+      system: SystemContext
+    }
+  };
+
+  action "CallTool" in [Action::"Mcp"] appliesTo {
+    principal: [User],
+    resource: [Gateway],
+    context: {
+      isOutput: Bool,
+      output?: {      },
+      system: SystemContext
+    }
+  };
+
+  action "Deploy" in [Action::"CallTool"] appliesTo {
+    principal: [User],
+    resource: [Gateway],
+    context: {
+      input: DeployInput,
+      output?: DeployOutput,
+      system: SystemContext
+    }
+  };
+
+  action "IssueCredit" in [Action::"CallTool"] appliesTo {
+    principal: [User],
+    resource: [Gateway],
+    context: {
+      input: IssueCreditInput,
+      output?: IssueCreditOutput,
+      system: SystemContext
+    }
+  };
+
+  action "IssueRefund" in [Action::"CallTool"] appliesTo {
+    principal: [User],
+    resource: [Gateway],
+    context: {
+      input: IssueRefundInput,
+      output?: IssueRefundOutput,
+      system: SystemContext
+    }
+  };
+
+  action "Mcp" appliesTo {
+    principal: [User],
+    resource: [Gateway],
+    context: {
+      isOutput: Bool,
+      output?: {      },
+      system: SystemContext
+    }
+  };
+
+  action "RequestApproval" in [Action::"CallTool"] appliesTo {
+    principal: [User],
+    resource: [Gateway],
+    context: {
+      input: RequestApprovalInput,
+      output?: RequestApprovalOutput,
+      system: SystemContext
+    }
+  };
+
+  action "RunTests" in [Action::"CallTool"] appliesTo {
+    principal: [User],
+    resource: [Gateway],
+    context: {
+      input: RunTestsInput,
+      output?: RunTestsOutput,
+      system: SystemContext
+    }
+  };
+}

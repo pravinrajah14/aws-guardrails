@@ -1,0 +1,22 @@
+{
+  "id": "synthetic-public-amount-literal",
+  "form": {
+    "rule_type": "single_condition",
+    "action": "IssueRefund",
+    "condition": {
+      "field": "amount",
+      "op": ">",
+      "value": 1375
+    },
+    "effect": "block"
+  },
+  "request": {
+    "sentence": "Block refunds over $1,375.",
+    "scope": {
+      "organization": "synthetic-public-demo",
+      "environment": "production"
+    },
+    "as_of": "2026-11-29T12:00:00Z",
+    "sources": []
+  }
+}

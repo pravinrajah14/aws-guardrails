@@ -1,0 +1,192 @@
+[
+  {
+    "term": "refund",
+    "words": [
+      "refund",
+      "refunds",
+      "refunded",
+      "reimburse"
+    ],
+    "means": "The IssueRefund tool",
+    "maps_to": {
+      "tool": "IssueRefund"
+    }
+  },
+  {
+    "term": "discount",
+    "words": [
+      "discount",
+      "discounts",
+      "markdown"
+    ],
+    "means": "The ApplyDiscount tool",
+    "maps_to": {
+      "tool": "ApplyDiscount"
+    }
+  },
+  {
+    "term": "credit",
+    "words": [
+      "credit",
+      "credits",
+      "account credit"
+    ],
+    "means": "The IssueCredit tool",
+    "maps_to": {
+      "tool": "IssueCredit"
+    }
+  },
+  {
+    "term": "approval",
+    "words": [
+      "approval",
+      "approve",
+      "approved",
+      "approves",
+      "sign-off",
+      "sign off",
+      "signs off",
+      "okay",
+      "ok'd"
+    ],
+    "means": "A RequestApproval response. Its approved field says yes or no",
+    "maps_to": {
+      "tool": "RequestApproval"
+    }
+  },
+  {
+    "term": "tests",
+    "words": [
+      "test",
+      "tests",
+      "test run",
+      "test suite",
+      "ci"
+    ],
+    "means": "The RunTests tool. Its passed field says whether they passed",
+    "maps_to": {
+      "tool": "RunTests"
+    }
+  },
+  {
+    "term": "deploy",
+    "words": [
+      "deploy",
+      "deploys",
+      "deployment",
+      "release",
+      "ship",
+      "push to prod"
+    ],
+    "means": "The Deploy tool",
+    "maps_to": {
+      "tool": "Deploy"
+    }
+  },
+  {
+    "term": "production",
+    "words": [
+      "production",
+      "prod",
+      "live"
+    ],
+    "means": "Deploy env is \"prod\"",
+    "maps_to": {
+      "field": "env",
+      "value": "prod"
+    }
+  },
+  {
+    "term": "staging",
+    "words": [
+      "staging",
+      "non-production",
+      "test environment"
+    ],
+    "means": "Deploy env is anything other than \"prod\"",
+    "maps_to": {
+      "field": "env",
+      "not_value": "prod"
+    }
+  },
+  {
+    "term": "manager",
+    "words": [
+      "manager",
+      "managers"
+    ],
+    "means": "approver_role is \"manager\"",
+    "maps_to": {
+      "role": "manager"
+    }
+  },
+  {
+    "term": "director",
+    "words": [
+      "director",
+      "directors"
+    ],
+    "means": "approver_role is \"director\"",
+    "maps_to": {
+      "role": "director"
+    }
+  },
+  {
+    "term": "team lead",
+    "words": [
+      "team lead",
+      "supervisor"
+    ],
+    "means": "approver_role is \"lead\"",
+    "maps_to": {
+      "role": "lead"
+    }
+  },
+  {
+    "term": "support rep",
+    "words": [
+      "support rep",
+      "support staff",
+      "support"
+    ],
+    "means": "approver_role is \"support\"",
+    "maps_to": {
+      "role": "support"
+    }
+  },
+  {
+    "term": "coverage",
+    "words": [
+      "coverage",
+      "covered"
+    ],
+    "means": "RunTests coverage percent",
+    "maps_to": {
+      "field": "coverage"
+    }
+  },
+  {
+    "term": "order",
+    "words": [
+      "order",
+      "orders"
+    ],
+    "means": "The order_id field",
+    "maps_to": {
+      "field": "order_id"
+    }
+  },
+  {
+    "term": "commit",
+    "words": [
+      "commit",
+      "commits",
+      "build",
+      "version"
+    ],
+    "means": "The commit field",
+    "maps_to": {
+      "field": "commit"
+    }
+  }
+]
