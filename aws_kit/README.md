@@ -17,6 +17,7 @@ does two jobs:
 | `gateway_config.py` | botocore's own validation of `GetGateway`/`UpdateGateway` (Stubber) | request accepted |
 | `rebaseline.py` | the examples' reference policies under dogwood 1.1.0 and 1.2.0 | 35/35 on both (`results/2026-12-04-calibration/`) |
 | `rebaseline.py collect` | botocore validation of `GetPolicyGeneration`/`ListPolicyGenerationAssets` | request accepted |
+| `create_gateway.py` | botocore's validation of every IAM, Lambda and AgentCore request (Stubber) | requests accepted; not run |
 | `deploy.sh` | `bash -n` only | not run |
 | `race_live.py` | logic only; moto cannot test isolation | needs a real table |
 
@@ -41,10 +42,16 @@ does two jobs:
    reconciled. That errs toward blocking, never toward overspending. A RESPONSE interceptor that
    voids failed POs is the fix.
 
-## Deploy (needs credentials and an existing gateway)
+## Deploy (needs credentials; attach `iam-policy.json` to them)
 
-    GATEWAY_ID=gw-... GATEWAY_ROLE=<gateway execution role name> aws_kit/deploy.sh          # prints the plan
-    GATEWAY_ID=gw-... GATEWAY_ROLE=<gateway execution role name> aws_kit/deploy.sh --apply
+No gateway yet? `create_gateway.py` makes a test one: a stand-in ERP Lambda, the
+`procurement-ledger-gateway` role, a gateway using IAM authorization, and a target exposing
+`procurement___create_po` and `procurement___pay_invoice`. Like `deploy.sh`, it prints the plan
+unless given `--apply`.
+
+    uv run python -m aws_kit.create_gateway --region us-east-1 --apply
+    GATEWAY_ID=<id it prints> GATEWAY_ROLE=procurement-ledger-gateway aws_kit/deploy.sh          # prints the plan
+    GATEWAY_ID=<id it prints> GATEWAY_ROLE=procurement-ledger-gateway aws_kit/deploy.sh --apply
     uv run python -m aws_kit.race_live --table procurement-ledger --agents 32 --cleanup
 
 `race_live.py` is the test moto cannot do: 32 agents spend the last of one budget at the same
