@@ -1,0 +1,76 @@
+namespace Proc {
+  type CreatePOInput = {
+    po_id: String,
+    vendor: String,
+    amount: Long,
+    currency: String
+  };
+
+  type CreatePOOutput = {
+    erp_id: String
+  };
+
+  type RequestApprovalInput = {
+    po_id: String,
+    vendor: String,
+    amount: Long,
+    currency: String
+  };
+
+  type RequestApprovalOutput = {
+    approved: Bool,
+    approved_amount: Long,
+    approver_role: String
+  };
+
+  type PayInvoiceInput = {
+    po_id: String,
+    vendor: String,
+    invoice_number: String,
+    amount: Long
+  };
+
+  type PayInvoiceOutput = {
+    payment_id: String
+  };
+
+  type SystemContext = {
+    now: datetime
+  };
+
+  entity Gateway;
+
+  entity OAuthUser = {
+    id: String
+  } tags String;
+
+  action "CreatePO" appliesTo {
+    principal: [OAuthUser],
+    resource: [Gateway],
+    context: {
+      input: CreatePOInput,
+      output?: CreatePOOutput,
+      system: SystemContext
+    }
+  };
+
+  action "RequestApproval" appliesTo {
+    principal: [OAuthUser],
+    resource: [Gateway],
+    context: {
+      input: RequestApprovalInput,
+      output?: RequestApprovalOutput,
+      system: SystemContext
+    }
+  };
+
+  action "PayInvoice" appliesTo {
+    principal: [OAuthUser],
+    resource: [Gateway],
+    context: {
+      input: PayInvoiceInput,
+      output?: PayInvoiceOutput,
+      system: SystemContext
+    }
+  };
+}
