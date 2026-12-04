@@ -1,0 +1,31 @@
+{
+  "depth": 4,
+  "alphabet": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "R",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "A",
+    "V"
+  ],
+  "operations": 216420,
+  "sequences": 160000,
+  "random_walks": 3000,
+  "walk_length": 16,
+  "findings": [],
+  "seconds": 31.1
+}

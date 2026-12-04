@@ -1,0 +1,242 @@
+[
+  {
+    "protocol": "session_view",
+    "agents": 2,
+    "overspend_possible": true,
+    "z3": "sat",
+    "counterexample": {
+      "budget": 1,
+      "starting_balance": 0,
+      "final_balance": 2,
+      "schedule": [
+        "agent 0 reads",
+        "agent 1 reads",
+        "agent 0 commits 1",
+        "agent 1 commits 1"
+      ]
+    }
+  },
+  {
+    "protocol": "session_view",
+    "agents": 3,
+    "overspend_possible": true,
+    "z3": "sat",
+    "counterexample": {
+      "budget": 1,
+      "starting_balance": 0,
+      "final_balance": 2,
+      "schedule": [
+        "agent 1 reads",
+        "agent 0 reads",
+        "agent 2 reads",
+        "agent 0 is refused 2",
+        "agent 2 commits 1",
+        "agent 1 commits 1"
+      ]
+    }
+  },
+  {
+    "protocol": "session_view",
+    "agents": 4,
+    "overspend_possible": true,
+    "z3": "sat",
+    "counterexample": {
+      "budget": 1,
+      "starting_balance": 0,
+      "final_balance": 2,
+      "schedule": [
+        "agent 1 reads",
+        "agent 0 reads",
+        "agent 3 reads",
+        "agent 0 is refused 2",
+        "agent 2 reads",
+        "agent 2 commits 1",
+        "agent 3 is refused 2",
+        "agent 1 commits 1"
+      ]
+    }
+  },
+  {
+    "protocol": "session_view",
+    "agents": 5,
+    "overspend_possible": true,
+    "z3": "sat",
+    "counterexample": {
+      "budget": 1,
+      "starting_balance": 0,
+      "final_balance": 3,
+      "schedule": [
+        "agent 4 reads",
+        "agent 2 reads",
+        "agent 0 reads",
+        "agent 0 is refused 2",
+        "agent 1 reads",
+        "agent 3 reads",
+        "agent 3 commits 1",
+        "agent 2 commits 1",
+        "agent 1 commits 1",
+        "agent 4 is refused 2"
+      ]
+    }
+  },
+  {
+    "protocol": "session_view",
+    "agents": 6,
+    "overspend_possible": true,
+    "z3": "sat",
+    "counterexample": {
+      "budget": 1,
+      "starting_balance": 0,
+      "final_balance": 3,
+      "schedule": [
+        "agent 0 reads",
+        "agent 0 commits 1",
+        "agent 4 reads",
+        "agent 4 commits 1",
+        "agent 1 reads",
+        "agent 2 reads",
+        "agent 3 reads",
+        "agent 3 is refused 2",
+        "agent 5 reads",
+        "agent 1 is refused 2",
+        "agent 2 is refused 2",
+        "agent 5 commits 1"
+      ]
+    }
+  },
+  {
+    "protocol": "check_then_write",
+    "agents": 2,
+    "overspend_possible": true,
+    "z3": "sat",
+    "counterexample": {
+      "budget": 1,
+      "starting_balance": 0,
+      "final_balance": 2,
+      "schedule": [
+        "agent 0 reads",
+        "agent 1 reads",
+        "agent 1 commits 1",
+        "agent 0 commits 1"
+      ]
+    }
+  },
+  {
+    "protocol": "check_then_write",
+    "agents": 3,
+    "overspend_possible": true,
+    "z3": "sat",
+    "counterexample": {
+      "budget": 1,
+      "starting_balance": 0,
+      "final_balance": 2,
+      "schedule": [
+        "agent 0 reads",
+        "agent 1 reads",
+        "agent 1 commits 1",
+        "agent 0 commits 1",
+        "agent 2 reads",
+        "agent 2 is refused 1"
+      ]
+    }
+  },
+  {
+    "protocol": "check_then_write",
+    "agents": 4,
+    "overspend_possible": true,
+    "z3": "sat",
+    "counterexample": {
+      "budget": 3,
+      "starting_balance": 0,
+      "final_balance": 4,
+      "schedule": [
+        "agent 0 reads",
+        "agent 0 commits 1",
+        "agent 2 reads",
+        "agent 2 commits 1",
+        "agent 1 reads",
+        "agent 3 reads",
+        "agent 1 commits 1",
+        "agent 3 commits 1"
+      ]
+    }
+  },
+  {
+    "protocol": "check_then_write",
+    "agents": 5,
+    "overspend_possible": true,
+    "z3": "sat",
+    "counterexample": {
+      "budget": 4,
+      "starting_balance": 0,
+      "final_balance": 5,
+      "schedule": [
+        "agent 0 reads",
+        "agent 0 commits 1",
+        "agent 1 reads",
+        "agent 1 commits 1",
+        "agent 2 reads",
+        "agent 2 commits 1",
+        "agent 4 reads",
+        "agent 3 reads",
+        "agent 3 commits 1",
+        "agent 4 commits 1"
+      ]
+    }
+  },
+  {
+    "protocol": "check_then_write",
+    "agents": 6,
+    "overspend_possible": true,
+    "z3": "sat",
+    "counterexample": {
+      "budget": 5,
+      "starting_balance": 0,
+      "final_balance": 6,
+      "schedule": [
+        "agent 0 reads",
+        "agent 0 commits 1",
+        "agent 2 reads",
+        "agent 2 commits 1",
+        "agent 4 reads",
+        "agent 4 commits 1",
+        "agent 1 reads",
+        "agent 1 commits 1",
+        "agent 5 reads",
+        "agent 3 reads",
+        "agent 5 commits 1",
+        "agent 3 commits 1"
+      ]
+    }
+  },
+  {
+    "protocol": "conditional_write",
+    "agents": 2,
+    "overspend_possible": false,
+    "z3": "unsat"
+  },
+  {
+    "protocol": "conditional_write",
+    "agents": 3,
+    "overspend_possible": false,
+    "z3": "unsat"
+  },
+  {
+    "protocol": "conditional_write",
+    "agents": 4,
+    "overspend_possible": false,
+    "z3": "unsat"
+  },
+  {
+    "protocol": "conditional_write",
+    "agents": 5,
+    "overspend_possible": false,
+    "z3": "unsat"
+  },
+  {
+    "protocol": "conditional_write",
+    "agents": 6,
+    "overspend_possible": false,
+    "z3": "unsat"
+  }
+]

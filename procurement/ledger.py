@@ -31,6 +31,7 @@ CREATE TABLE IF NOT EXISTS reservations (
     agent TEXT NOT NULL,
     status TEXT NOT NULL CHECK (status IN ('reserved', 'committed', 'released', 'expired')),
     po_id TEXT UNIQUE,
+    currency TEXT,
     created_at REAL NOT NULL,
     expires_at REAL
 );
@@ -283,7 +284,7 @@ class Ledger:
         with self._txn() as conn:
             existing = conn.execute("SELECT * FROM reservations WHERE po_id=?", (po_id,)).fetchone()
             if existing:
-                same = (existing["vendor"], existing["amount"]) == (vendor, amount)
+                same = (existing["vendor"], existing["amount"], existing["currency"]) == (vendor, amount, currency)
                 d = Decision(
                     same,
                     "idempotent replay" if same else "PO id reused with different parameters",
@@ -313,7 +314,10 @@ class Ledger:
                 if not res or res["status"] != "reserved" or (res["vendor"], res["amount"]) != (vendor, amount):
                     d = Decision(False, "reservation missing, expired or for different parameters")
                     return self._audit(conn, now, "create_po", d, policy, payload)
-                conn.execute("UPDATE reservations SET status='committed', po_id=? WHERE id=?", (po_id, reservation_id))
+                conn.execute(
+                    "UPDATE reservations SET status='committed', po_id=?, currency=? WHERE id=?",
+                    (po_id, currency, reservation_id),
+                )
                 used = self._used(conn, vendor, period)
             else:
                 used, budget = self._used(conn, vendor, period), policy.budget_for(vendor)
@@ -321,9 +325,10 @@ class Ledger:
                     d = Decision(False, "monthly vendor budget exceeded", detail={"used": used, "budget": budget})
                     return self._audit(conn, now, "create_po", d, policy, payload)
                 conn.execute(
-                    "INSERT INTO reservations (id, idem_key, vendor, period, amount, agent, status, po_id, created_at)"
-                    " VALUES (?,?,?,?,?,?,'committed',?,?)",
-                    (str(uuid.uuid4()), f"po:{po_id}", vendor, period, amount, agent, po_id, now),
+                    "INSERT INTO reservations"
+                    " (id, idem_key, vendor, period, amount, agent, status, po_id, currency, created_at)"
+                    " VALUES (?,?,?,?,?,?,'committed',?,?,?)",
+                    (str(uuid.uuid4()), f"po:{po_id}", vendor, period, amount, agent, po_id, currency, now),
                 )
                 used += amount
             d = Decision(

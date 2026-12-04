@@ -3,8 +3,6 @@
 Set DOGWOOD (and optionally DOGWOOD_ARITH for a build with experimental arithmetic) to run.
 """
 
-import os
-import shutil
 from pathlib import Path
 
 import pytest
@@ -12,10 +10,11 @@ import pytest
 from procurement.agentcore_sim import Conflict409, TemporalGateway
 from procurement.rules import POLICY_V1, POLICY_V2
 from procurement.temporal_policy import render
+from procurement.tests.dogwood_bin import find
 
 SCHEMA = Path(__file__).resolve().parents[1] / "dogwood" / "schema.cedarschema"
-DOGWOOD = os.environ.get("DOGWOOD") or shutil.which("dogwood")
-DOGWOOD_ARITH = os.environ.get("DOGWOOD_ARITH")
+DOGWOOD = find("DOGWOOD")
+DOGWOOD_ARITH = find("DOGWOOD_ARITH")
 T0 = 1_796_112_000  # 2026-12-01T08:00:00Z
 
 pytestmark = pytest.mark.skipif(not DOGWOOD, reason="dogwood CLI not installed")

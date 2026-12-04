@@ -142,3 +142,10 @@ def test_every_decision_is_audited_in_order(ledger):
     audit = ledger.rows("audit")
     assert [(a["op"], a["allowed"]) for a in audit] == [("create_po", 1), ("create_po", 0)]
     assert audit[0]["seq"] < audit[1]["seq"]
+
+
+def test_replay_must_repeat_every_parameter(ledger):
+    assert ledger.create_po(POLICY_V1, "po-1", "acme", 200_000, "USD", "a1", NOW).allowed
+    assert ledger.create_po(POLICY_V1, "po-1", "acme", 200_000, "USD", "a1", NOW + 1).detail == {"replay": True}
+    d = ledger.create_po(POLICY_V1, "po-1", "acme", 200_000, "EUR", "a1", NOW + 2)
+    assert not d.allowed and d.reason == "PO id reused with different parameters"

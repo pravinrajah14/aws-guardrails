@@ -1,8 +1,6 @@
 """The oracle catches each kind of violation, and the harness runs end to end."""
 
 import dataclasses
-import os
-import shutil
 from pathlib import Path
 
 import pytest
@@ -11,6 +9,7 @@ from procurement.arms import LedgerArm, TemporalArm
 from procurement.oracle import Timeline, judge
 from procurement.rules import POLICY_V1, POLICY_V2
 from procurement.scenario import T0, ScenarioConfig, generate, run
+from procurement.tests.dogwood_bin import find
 from procurement.world import Approval, ErpRecord
 
 TL = Timeline(((0, POLICY_V1), (T0 + 10_000, POLICY_V2)))
@@ -114,7 +113,7 @@ def test_ledger_arm_has_no_violations(tmp_path):
     )
 
 
-DOGWOOD = os.environ.get("DOGWOOD") or shutil.which("dogwood")
+DOGWOOD = find("DOGWOOD")
 
 
 @pytest.mark.skipif(not DOGWOOD, reason="dogwood CLI not installed")

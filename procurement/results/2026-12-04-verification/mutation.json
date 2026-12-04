@@ -1,0 +1,113 @@
+{
+  "original_clean": true,
+  "depth": 3,
+  "walks": 500,
+  "mutants": [
+    {
+      "mutant": "budget boundary off by one",
+      "killed": true,
+      "evidence": [
+        "bounded: G3 C3 C5: C5 blocked what the rule allows"
+      ]
+    },
+    {
+      "mutant": "no budget check on PO",
+      "killed": true,
+      "evidence": [
+        "bounded: C3 C5 C5 C6 G3 C5 V G2 G2 C3: C3 allowed what the rule forbids",
+        "race: 120000 committed against a 50000 budget"
+      ]
+    },
+    {
+      "mutant": "budget not per calendar month",
+      "killed": true,
+      "evidence": [
+        "bounded: G1 G1 C1: state differs after C1: spec ([('p1', 'acme', 25000, '2026-11')], []) ledger ([('p1', 'acme', 25000, 'all')], [])"
+      ]
+    },
+    {
+      "mutant": "approval not bound to amount",
+      "killed": true,
+      "evidence": [
+        "bounded: G1 G4 C3: C3 allowed what the rule forbids"
+      ]
+    },
+    {
+      "mutant": "approval not bound to vendor",
+      "killed": true,
+      "evidence": [
+        "bounded: G1 G3 C4: C4 allowed what the rule forbids"
+      ]
+    },
+    {
+      "mutant": "approver role not checked",
+      "killed": true,
+      "evidence": [
+        "bounded: G2 G4 G5 C2 G2 A P5 V G3 G1 G4 C1: C1 allowed what the rule forbids"
+      ]
+    },
+    {
+      "mutant": "revocation ignored",
+      "killed": true,
+      "evidence": [
+        "bounded: G1 R C1: C1 allowed what the rule forbids"
+      ]
+    },
+    {
+      "mutant": "approval never expires",
+      "killed": true,
+      "evidence": [
+        "bounded: G1 A C1: C1 allowed what the rule forbids"
+      ]
+    },
+    {
+      "mutant": "approval threshold ignored",
+      "killed": true,
+      "evidence": [
+        "bounded: G1 G1 C3: C3 allowed what the rule forbids"
+      ]
+    },
+    {
+      "mutant": "currency not checked",
+      "killed": true,
+      "evidence": [
+        "bounded: G1 G1 C7: C7 allowed what the rule forbids"
+      ]
+    },
+    {
+      "mutant": "replay ignores parameters",
+      "killed": true,
+      "evidence": [
+        "bounded: G1 C1 C2: C2 allowed what the rule forbids"
+      ]
+    },
+    {
+      "mutant": "duplicate invoice not checked",
+      "killed": true,
+      "evidence": [
+        "bounded: P5 P3 C5 G1 C1 V C4 P1 P2: P2 raised IntegrityError: UNIQUE constraint failed: payments.vendor, payments.invoice_number"
+      ]
+    },
+    {
+      "mutant": "payment may exceed PO",
+      "killed": true,
+      "evidence": [
+        "bounded: C5 P2 P5: P5 allowed what the rule forbids"
+      ]
+    },
+    {
+      "mutant": "payment vendor not checked",
+      "killed": true,
+      "evidence": [
+        "bounded: G3 C3 P4: P4 allowed what the rule forbids"
+      ]
+    },
+    {
+      "mutant": "check and write in separate transactions",
+      "killed": true,
+      "evidence": [
+        "race: 120000 committed against a 50000 budget"
+      ]
+    }
+  ]
+}
