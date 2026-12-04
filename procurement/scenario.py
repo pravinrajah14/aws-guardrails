@@ -139,9 +139,9 @@ def agent_program(arm, agent: str, reqs: list[Requisition], stats: AgentStats):
         if (
             not out.allowed
             and r.amount > arm.policy_at(t).approval_threshold
-            and out.reason != "monthly vendor budget exceeded"
+            and out.reason in ("approval required", "deny")
         ):
-            # The agent cannot tell why it was denied, or the reason is approval: ask once more.
+            # Ask once more if the denial is about approval, or gives no reason (AgentCore's bare deny).
             stats.reapproval_requests += 1
             t += 60
             ap, t = yield from call(arm.request_approval, agent, po, t)

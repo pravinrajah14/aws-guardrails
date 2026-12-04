@@ -130,3 +130,12 @@ def test_shared_session_survives_until_the_policy_push(tmp_path):
     run(arm, generate(cfg), cfg.agents, [(push_at, v2)])
     sessions = {a["session"] for a in arm.attempts}
     assert len(sessions) == 2  # one before the push, one after it
+
+
+def test_approvals_route_to_roles_the_policy_accepts():
+    from procurement.world import ApprovalService
+
+    svc = ApprovalService()
+    assert svc.decide("p", "acme", 300_000, "USD", T0).role == "manager"
+    assert svc.decide("p", "acme", 300_000, "USD", T0, POLICY_V2.approver_roles).role == "director"
+    assert svc.decide("p", "acme", 600_000, "USD", T0).role == "director"

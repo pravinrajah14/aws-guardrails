@@ -98,7 +98,9 @@ class TemporalArm(ArmBase):
 
     def request_approval(self, agent, session, inp, ts) -> Outcome:
         def execute(i):
-            a = self.approvals.decide(i["po_id"], i["vendor"], i["amount"], i["currency"], ts)
+            a = self.approvals.decide(
+                i["po_id"], i["vendor"], i["amount"], i["currency"], ts, self.policy_at(ts).approver_roles
+            )
             return {"approved": a.approved, "approved_amount": a.amount if a.approved else 0, "approver_role": a.role}
 
         out = self._call(agent, session, "RequestApproval", inp, ts, execute)
@@ -145,7 +147,9 @@ class LedgerArm(ArmBase):
 
     def request_approval(self, agent, session, inp, ts) -> Outcome:
         start = time.perf_counter()
-        a = self.approvals.decide(inp["po_id"], inp["vendor"], inp["amount"], inp["currency"], ts)
+        a = self.approvals.decide(
+            inp["po_id"], inp["vendor"], inp["amount"], inp["currency"], ts, self.policy_at(ts).approver_roles
+        )
         if a.approved:
             self.ledger.grant_approval(
                 a.po_id, a.vendor, a.amount, a.currency, a.approver_id, a.role, self.policy_at(ts).version, ts

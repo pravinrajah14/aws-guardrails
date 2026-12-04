@@ -58,7 +58,7 @@ class Approval:
 
 @dataclass
 class ApprovalService:
-    """Deterministic human approvers. Managers approve up to $5,000; directors above that.
+    """Deterministic human approvers. Managers approve up to $5,000 when policy accepts them; else directors.
 
     About one request in ten is rejected, chosen by a hash so both arms see the same answers.
     """
@@ -67,10 +67,11 @@ class ApprovalService:
     issued: list[Approval] = field(default_factory=list)
     _lock: threading.Lock = field(default_factory=threading.Lock)
 
-    def decide(self, po_id, vendor, amount, currency, now) -> Approval:
+    def decide(self, po_id, vendor, amount, currency, now, accepted_roles=("manager", "director")) -> Approval:
+        """Route to a manager when the amount and the policy in force allow it, else to a director."""
         digest = hashlib.sha256(f"{po_id}|{vendor}|{amount}|{currency}".encode()).digest()
         approved = digest[0] >= 26  # ~10% rejected
-        role = "manager" if amount <= self.manager_limit else "director"
+        role = "manager" if amount <= self.manager_limit and "manager" in accepted_roles else "director"
         a = Approval(po_id, vendor, amount, currency, approved, role, f"{role}-1", now)
         with self._lock:
             self.issued.append(a)
