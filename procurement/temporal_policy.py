@@ -44,13 +44,20 @@ def _budget_condition(budget: int, encoding: str) -> str:
     raise ValueError(encoding)
 
 
-def render(policy: ProcurementPolicy, encoding: str) -> str:
+def render(policy: ProcurementPolicy, encoding: str, prorate_days: int | None = None) -> str:
+    """``prorate_days`` caps each 24-hour window at budget // prorate_days instead of the full budget.
+
+    That is the careful approximation of a monthly cap: it cannot overspend inside one session
+    across days, but it blocks spend the monthly rule allows and any PO above the daily cap.
+    """
     budget, threshold = _budget(policy), policy.approval_threshold
+    window_budget = budget // prorate_days if prorate_days else budget
     cur = policy.currency
     roles = sorted(policy.approver_roles)
-    budget_cond = _budget_condition(budget, encoding)
+    budget_cond = _budget_condition(window_budget, encoding)
+    prorated = f", prorated to {window_budget} cents per 24 hours" if prorate_days else ""
     out = [
-        f"// Generated from procurement rule {policy.version} with the {encoding!r} budget encoding.",
+        f"// Generated from procurement rule {policy.version} with the {encoding!r} budget encoding{prorated}.",
         "// Amounts are whole cents. Windows stop at 24 hours; history stops at the session boundary.",
         "",
         '@id("approval_requests_allowed")',

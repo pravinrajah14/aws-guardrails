@@ -30,25 +30,24 @@ BUDGET = 10_000_000  # $100,000 per vendor per month in the experiment
 EXP_V1 = dataclasses.replace(POLICY_V1, version="exp-v1", monthly_vendor_budget={"acme": BUDGET, "globex": BUDGET})
 EXP_V2 = dataclasses.replace(POLICY_V2, version="exp-v2", monthly_vendor_budget={"acme": BUDGET, "globex": BUDGET})
 PUSH_AT = T0 + 28 * HOUR  # 2026-12-02T12:00:00Z
+PRORATE_DAYS = 31  # December: the careful daily share of a monthly budget
 
 
 def arm_specs(dogwood, dogwood_arith):
+    """Temporal arms first (best-effort AWS-only designs), then the ledger."""
+
+    def temporal(encoding, shared, binary, prorate=None):
+        return {"kind": "temporal", "encoding": encoding, "shared": shared, "binary": binary, "prorate": prorate}
+
     specs = [
-        (
-            "agentcore_temporal_requests",
-            {"kind": "temporal", "encoding": "requests", "shared": False, "binary": dogwood},
-        ),
-        (
-            "agentcore_temporal_requests_shared_session",
-            {"kind": "temporal", "encoding": "requests", "shared": True, "binary": dogwood},
-        ),
+        ("agentcore_temporal_requests", temporal("requests", False, dogwood)),
+        ("agentcore_temporal_requests_shared_session", temporal("requests", True, dogwood)),
+        ("agentcore_temporal_prorated", temporal("requests", False, dogwood, PRORATE_DAYS)),
+        ("agentcore_temporal_prorated_shared_session", temporal("requests", True, dogwood, PRORATE_DAYS)),
     ]
     if dogwood_arith:
         specs.append(
-            (
-                "agentcore_temporal_settled_plus_current",
-                {"kind": "temporal", "encoding": "settled_plus_current", "shared": False, "binary": dogwood_arith},
-            )
+            ("agentcore_temporal_settled_plus_current", temporal("settled_plus_current", False, dogwood_arith))
         )
     specs.append(("shared_ledger", {"kind": "ledger"}))
     return specs
@@ -77,6 +76,7 @@ def run_arm(name, spec, reqs, cfg, timeline, workdir: Path) -> dict:
             spec["encoding"],
             workdir / "gateway",
             shared_session=spec["shared"],
+            prorate_days=spec["prorate"],
         )
     else:
         arm = LedgerArm(erp, approvals, timeline, workdir / "ledger.db")
@@ -234,6 +234,7 @@ def main(argv=None):
     for policy in (EXP_V1, EXP_V2):
         for enc in ("requests", "settled_plus_current"):
             (out / f"policy-{policy.version}-{enc}.dw").write_text(render(policy, enc))
+        (out / f"policy-{policy.version}-requests-prorated.dw").write_text(render(policy, "requests", PRORATE_DAYS))
     summary = {
         "seeds": args.seeds,
         "environment": environment(dogwood, dogwood_arith),

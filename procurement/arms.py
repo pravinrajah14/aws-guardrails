@@ -59,12 +59,25 @@ class ArmBase:
 
 class TemporalArm(ArmBase):
     def __init__(
-        self, erp, approvals, timeline, dogwood: str, schema, encoding: str, workdir, shared_session: bool = False
+        self,
+        erp,
+        approvals,
+        timeline,
+        dogwood: str,
+        schema,
+        encoding: str,
+        workdir,
+        shared_session: bool = False,
+        prorate_days: int | None = None,
     ):
         super().__init__(erp, approvals, timeline)
-        self.name = f"agentcore_temporal_{encoding}" + ("_shared_session" if shared_session else "")
-        self.encoding, self.shared = encoding, shared_session
-        self.gateway = TemporalGateway(dogwood, schema, render(timeline.at(0), encoding), workdir)
+        self.name = (
+            f"agentcore_temporal_{encoding}"
+            + ("_prorated" if prorate_days else "")
+            + ("_shared_session" if shared_session else "")
+        )
+        self.encoding, self.shared, self.prorate_days = encoding, shared_session, prorate_days
+        self.gateway = TemporalGateway(dogwood, schema, render(timeline.at(0), encoding, prorate_days), workdir)
         self._shared_session_id = str(uuid.uuid4())
         self._shared_generation = self.gateway.generation
 
@@ -83,7 +96,7 @@ class TemporalArm(ArmBase):
         return str(uuid.uuid4())
 
     def push_policy(self, policy: ProcurementPolicy, now: float) -> dict:
-        self.gateway.set_policy(render(policy, self.encoding), temporal=True)
+        self.gateway.set_policy(render(policy, self.encoding, self.prorate_days), temporal=True)
         return {"active_sessions_invalidated": len(self.gateway.sessions)}
 
     def _call(self, agent, session, action, inp, ts, execute) -> Outcome:

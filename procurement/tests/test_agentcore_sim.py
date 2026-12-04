@@ -113,3 +113,11 @@ def test_duplicate_payment_only_caught_within_a_session(tmp_path):
     assert gw.call("a1", "s1", "PayInvoice", pay, T0 + 20, paid).allowed is False
     # A retry from a fresh session cannot even see the PO, so it is refused, but for the wrong reason:
     assert gw.call("a1", "s2", "PayInvoice", pay, T0 + 30, paid).allowed is False
+
+
+def test_prorated_budget_blocks_large_pos_and_caps_each_day(tmp_path):
+    binary = DOGWOOD
+    gw = TemporalGateway(binary, SCHEMA, render(POLICY_V1, "requests", prorate_days=31), tmp_path / "gw")
+    # $10,000 / 31 = $322.58 per 24 hours: a $400 PO can never pass, even with nothing spent.
+    assert gw.call("a1", "s1", "CreatePO", po("p1", 40_000), T0, ok).allowed is False
+    assert gw.call("a1", "s2", "CreatePO", po("p2", 30_000), T0 + 1, ok).allowed
