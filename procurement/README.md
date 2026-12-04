@@ -48,12 +48,24 @@ to a deployment.
   steps. It is impossible when the check is evaluated atomically with the write. A DynamoDB
   backend therefore needs a conditional write or a transaction, not a read followed by an update.
 
+## Before a rule change: impact (`results/2026-12-04-impact/`)
+
+`impact.py` replays a ledger's audit log twice: under the policies recorded with each decision,
+which must reproduce every decision or the report says not to trust it, and under the proposed
+policy. On a seed-1 history recorded under v1, pushing v2 at 2026-12-02T12:00Z would have
+blocked 14 POs for lacking a director approval. Their 14 payments would not have happened, and
+10 POs refused for budget would have gone through on the freed budget. 17 approvals not yet
+used by a PO would need re-approval, all because managers no longer count. AgentCore's answer
+to the same change is a 409 for every live session and an empty history. This report is what
+an operator would want to see before making that change.
+
 ## Run it
 
-    uv run pytest -q procurement            # 46 tests; dogwood tests skip without DOGWOOD
+    uv run pytest -q procurement            # 51 tests; dogwood tests skip without DOGWOOD
     uv run python -m procurement.bounded_check --depth 4 --random 3000
     uv run python -m procurement.mutation
     uv run python -m procurement.z3_budget_protocol --agents 6
+    uv run python -m procurement.impact --ledger path/to/ledger.db --new exp-v2   # or --demo-seed 1
     DOGWOOD=/path/to/dogwood DOGWOOD_ARITH=/path/to/dogwood-with-experimental-arithmetic \
         uv run python -m procurement.experiment --out procurement/results/NEW --seeds 1 2 3 4 5
 
@@ -68,3 +80,4 @@ the `experimental-arithmetic` feature, and is skipped without one.
 - `agentcore_sim.py`: AgentCore session behavior (409 on policy change, 24-hour window) around `dogwood replay`.
 - `world.py`, `scenario.py`, `arms.py`, `oracle.py`, `experiment.py`: the fake ERP and approvers, the scripted agents, the two enforcement arms, the independent judge, and the runner.
 - `bounded_check.py`, `mutation.py`, `z3_budget_protocol.py`: verification.
+- `impact.py`: what a proposed rule would have changed over recorded history.

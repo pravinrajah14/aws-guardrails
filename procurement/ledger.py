@@ -66,7 +66,8 @@ CREATE TABLE IF NOT EXISTS audit (
     allowed INTEGER NOT NULL,
     reason TEXT NOT NULL,
     policy_version TEXT,
-    payload TEXT NOT NULL
+    payload TEXT NOT NULL,
+    detail TEXT
 );
 """
 
@@ -105,7 +106,7 @@ class Ledger:
     @staticmethod
     def _audit(conn, now, op, decision: Decision, policy: ProcurementPolicy | None, payload: dict) -> Decision:
         cur = conn.execute(
-            "INSERT INTO audit (ts, op, allowed, reason, policy_version, payload) VALUES (?,?,?,?,?,?)",
+            "INSERT INTO audit (ts, op, allowed, reason, policy_version, payload, detail) VALUES (?,?,?,?,?,?,?)",
             (
                 now,
                 op,
@@ -113,6 +114,7 @@ class Ledger:
                 decision.reason,
                 policy.version if policy else None,
                 json.dumps(payload, sort_keys=True),
+                json.dumps(decision.detail, sort_keys=True, default=str),
             ),
         )
         decision.seq = cur.lastrowid
@@ -149,7 +151,7 @@ class Ledger:
         ttl_seconds: float = 3600,
     ) -> Decision:
         """Hold budget for a purchase that will be created later. Idempotent on ``key``."""
-        payload = {"vendor": vendor, "amount": amount, "agent": agent, "key": key}
+        payload = {"vendor": vendor, "amount": amount, "agent": agent, "key": key, "ttl_seconds": ttl_seconds}
         with self._txn() as conn:
             existing = conn.execute("SELECT * FROM reservations WHERE idem_key=?", (key,)).fetchone()
             if existing:
@@ -218,6 +220,7 @@ class Ledger:
                     "currency": currency,
                     "approver_id": approver_id,
                     "role": role,
+                    "policy_version": policy_version,
                 },
             )
         return aid
@@ -227,7 +230,9 @@ class Ledger:
             cur = conn.execute(
                 "UPDATE approvals SET revoked_at=? WHERE id=? AND revoked_at IS NULL", (now, approval_id)
             )
-            return cur.rowcount == 1
+            d = Decision(cur.rowcount == 1, "revoked" if cur.rowcount else "not an active approval")
+            self._audit(conn, now, "revoke_approval", d, None, {"approval_id": approval_id})
+            return d.allowed
 
     @staticmethod
     def approval_problems(row, policy: ProcurementPolicy, po_id, vendor, amount, currency, now) -> list[str]:

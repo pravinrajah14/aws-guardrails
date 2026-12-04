@@ -1,0 +1,947 @@
+{
+  "ledger": "procurement/results/2026-12-04-impact/ledger-seed-1.db",
+  "new_policy": {
+    "version": "exp-v2",
+    "monthly_vendor_budget": {
+      "acme": 10000000,
+      "globex": 10000000
+    },
+    "approval_threshold": 100000,
+    "approver_roles": [
+      "director"
+    ],
+    "approval_validity_seconds": 259200,
+    "currency": "USD",
+    "notes": [
+      "Same budgets.",
+      "A purchase order above $1,000 needs a director approval for that PO, vendor, amount and currency."
+    ]
+  },
+  "since": 1796212800.0,
+  "now": 1796361602.0,
+  "audited_operations": 360,
+  "decisions": 307,
+  "replay_faithful": true,
+  "infidelities": [],
+  "flips": [
+    {
+      "seq": 177,
+      "ts": 1796212820.0,
+      "op": "create_po",
+      "input": {
+        "agent": "a3",
+        "amount": 170800,
+        "currency": "USD",
+        "po_id": "a3-po027",
+        "reservation_id": null,
+        "vendor": "globex"
+      },
+      "was": "created",
+      "would_be": "approval required",
+      "direction": "now blocked",
+      "cause": "direct"
+    },
+    {
+      "seq": 179,
+      "ts": 1796213945.0,
+      "op": "create_po",
+      "input": {
+        "agent": "a2",
+        "amount": 109800,
+        "currency": "USD",
+        "po_id": "a2-po021",
+        "reservation_id": null,
+        "vendor": "acme"
+      },
+      "was": "created",
+      "would_be": "approval required",
+      "direction": "now blocked",
+      "cause": "direct"
+    },
+    {
+      "seq": 181,
+      "ts": 1796214441.0,
+      "op": "create_po",
+      "input": {
+        "agent": "a1",
+        "amount": 179900,
+        "currency": "USD",
+        "po_id": "a1-po022",
+        "reservation_id": null,
+        "vendor": "acme"
+      },
+      "was": "created",
+      "would_be": "approval required",
+      "direction": "now blocked",
+      "cause": "direct"
+    },
+    {
+      "seq": 182,
+      "ts": 1796215101.0,
+      "op": "pay_invoice",
+      "input": {
+        "agent": "a1",
+        "amount": 179900,
+        "invoice_number": "INV-a1-po022",
+        "po_id": "a1-po022",
+        "vendor": "acme"
+      },
+      "was": "paid",
+      "would_be": "no committed PO for this vendor",
+      "direction": "now blocked",
+      "cause": "its PO is now blocked"
+    },
+    {
+      "seq": 184,
+      "ts": 1796215265.0,
+      "op": "pay_invoice",
+      "input": {
+        "agent": "a2",
+        "amount": 109800,
+        "invoice_number": "INV-a2-po021",
+        "po_id": "a2-po021",
+        "vendor": "acme"
+      },
+      "was": "paid",
+      "would_be": "no committed PO for this vendor",
+      "direction": "now blocked",
+      "cause": "its PO is now blocked"
+    },
+    {
+      "seq": 185,
+      "ts": 1796216420.0,
+      "op": "pay_invoice",
+      "input": {
+        "agent": "a3",
+        "amount": 170800,
+        "invoice_number": "INV-a3-po027",
+        "po_id": "a3-po027",
+        "vendor": "globex"
+      },
+      "was": "paid",
+      "would_be": "no committed PO for this vendor",
+      "direction": "now blocked",
+      "cause": "its PO is now blocked"
+    },
+    {
+      "seq": 187,
+      "ts": 1796216661.0,
+      "op": "create_po",
+      "input": {
+        "agent": "a3",
+        "amount": 370300,
+        "currency": "USD",
+        "po_id": "a3-po028",
+        "reservation_id": null,
+        "vendor": "acme"
+      },
+      "was": "created",
+      "would_be": "approval required",
+      "direction": "now blocked",
+      "cause": "direct"
+    },
+    {
+      "seq": 188,
+      "ts": 1796218702.0,
+      "op": "create_po",
+      "input": {
+        "agent": "a1",
+        "amount": 276600,
+        "currency": "USD",
+        "po_id": "a1-po023",
+        "reservation_id": null,
+        "vendor": "globex"
+      },
+      "was": "created",
+      "would_be": "approval required",
+      "direction": "now blocked",
+      "cause": "direct"
+    },
+    {
+      "seq": 189,
+      "ts": 1796218761.0,
+      "op": "pay_invoice",
+      "input": {
+        "agent": "a3",
+        "amount": 370300,
+        "invoice_number": "INV-a3-po028",
+        "po_id": "a3-po028",
+        "vendor": "acme"
+      },
+      "was": "paid",
+      "would_be": "no committed PO for this vendor",
+      "direction": "now blocked",
+      "cause": "its PO is now blocked"
+    },
+    {
+      "seq": 191,
+      "ts": 1796219002.0,
+      "op": "pay_invoice",
+      "input": {
+        "agent": "a1",
+        "amount": 276600,
+        "invoice_number": "INV-a1-po023",
+        "po_id": "a1-po023",
+        "vendor": "globex"
+      },
+      "was": "paid",
+      "would_be": "no committed PO for this vendor",
+      "direction": "now blocked",
+      "cause": "its PO is now blocked"
+    },
+    {
+      "seq": 192,
+      "ts": 1796219003.0,
+      "op": "create_po",
+      "input": {
+        "agent": "a1",
+        "amount": 167100,
+        "currency": "USD",
+        "po_id": "a1-po024",
+        "reservation_id": null,
+        "vendor": "acme"
+      },
+      "was": "created",
+      "would_be": "approval required",
+      "direction": "now blocked",
+      "cause": "direct"
+    },
+    {
+      "seq": 195,
+      "ts": 1796219963.0,
+      "op": "pay_invoice",
+      "input": {
+        "agent": "a1",
+        "amount": 167100,
+        "invoice_number": "INV-a1-po024",
+        "po_id": "a1-po024",
+        "vendor": "acme"
+      },
+      "was": "paid",
+      "would_be": "no committed PO for this vendor",
+      "direction": "now blocked",
+      "cause": "its PO is now blocked"
+    },
+    {
+      "seq": 198,
+      "ts": 1796220444.0,
+      "op": "create_po",
+      "input": {
+        "agent": "a3",
+        "amount": 104600,
+        "currency": "USD",
+        "po_id": "a3-po031",
+        "reservation_id": null,
+        "vendor": "acme"
+      },
+      "was": "created",
+      "would_be": "approval required",
+      "direction": "now blocked",
+      "cause": "direct"
+    },
+    {
+      "seq": 201,
+      "ts": 1796221200.0,
+      "op": "create_po",
+      "input": {
+        "agent": "a2",
+        "amount": 130900,
+        "currency": "USD",
+        "po_id": "a2-po022",
+        "reservation_id": null,
+        "vendor": "globex"
+      },
+      "was": "created",
+      "would_be": "approval required",
+      "direction": "now blocked",
+      "cause": "direct"
+    },
+    {
+      "seq": 203,
+      "ts": 1796222246.0,
+      "op": "create_po",
+      "input": {
+        "agent": "a1",
+        "amount": 202900,
+        "currency": "USD",
+        "po_id": "a1-po027",
+        "reservation_id": null,
+        "vendor": "globex"
+      },
+      "was": "created",
+      "would_be": "approval required",
+      "direction": "now blocked",
+      "cause": "direct"
+    },
+    {
+      "seq": 204,
+      "ts": 1796223146.0,
+      "op": "pay_invoice",
+      "input": {
+        "agent": "a1",
+        "amount": 202900,
+        "invoice_number": "INV-a1-po027",
+        "po_id": "a1-po027",
+        "vendor": "globex"
+      },
+      "was": "paid",
+      "would_be": "no committed PO for this vendor",
+      "direction": "now blocked",
+      "cause": "its PO is now blocked"
+    },
+    {
+      "seq": 205,
+      "ts": 1796223147.0,
+      "op": "create_po",
+      "input": {
+        "agent": "a1",
+        "amount": 190600,
+        "currency": "USD",
+        "po_id": "a1-po028",
+        "reservation_id": null,
+        "vendor": "acme"
+      },
+      "was": "created",
+      "would_be": "approval required",
+      "direction": "now blocked",
+      "cause": "direct"
+    },
+    {
+      "seq": 206,
+      "ts": 1796223204.0,
+      "op": "pay_invoice",
+      "input": {
+        "agent": "a3",
+        "amount": 104600,
+        "invoice_number": "INV-a3-po031",
+        "po_id": "a3-po031",
+        "vendor": "acme"
+      },
+      "was": "paid",
+      "would_be": "no committed PO for this vendor",
+      "direction": "now blocked",
+      "cause": "its PO is now blocked"
+    },
+    {
+      "seq": 207,
+      "ts": 1796223540.0,
+      "op": "pay_invoice",
+      "input": {
+        "agent": "a2",
+        "amount": 130900,
+        "invoice_number": "INV-a2-po022",
+        "po_id": "a2-po022",
+        "vendor": "globex"
+      },
+      "was": "paid",
+      "would_be": "no committed PO for this vendor",
+      "direction": "now blocked",
+      "cause": "its PO is now blocked"
+    },
+    {
+      "seq": 208,
+      "ts": 1796224800.0,
+      "op": "create_po",
+      "input": {
+        "agent": "a3",
+        "amount": 200000,
+        "currency": "USD",
+        "po_id": "a3-po032",
+        "reservation_id": null,
+        "vendor": "globex"
+      },
+      "was": "created",
+      "would_be": "approval required",
+      "direction": "now blocked",
+      "cause": "direct"
+    },
+    {
+      "seq": 209,
+      "ts": 1796226540.0,
+      "op": "pay_invoice",
+      "input": {
+        "agent": "a3",
+        "amount": 200000,
+        "invoice_number": "INV-a3-po032",
+        "po_id": "a3-po032",
+        "vendor": "globex"
+      },
+      "was": "paid",
+      "would_be": "no committed PO for this vendor",
+      "direction": "now blocked",
+      "cause": "its PO is now blocked"
+    },
+    {
+      "seq": 210,
+      "ts": 1796226627.0,
+      "op": "pay_invoice",
+      "input": {
+        "agent": "a1",
+        "amount": 190600,
+        "invoice_number": "INV-a1-po028",
+        "po_id": "a1-po028",
+        "vendor": "acme"
+      },
+      "was": "paid",
+      "would_be": "no committed PO for this vendor",
+      "direction": "now blocked",
+      "cause": "its PO is now blocked"
+    },
+    {
+      "seq": 214,
+      "ts": 1796227200.0,
+      "op": "create_po",
+      "input": {
+        "agent": "a2",
+        "amount": 227800,
+        "currency": "USD",
+        "po_id": "a2-po023",
+        "reservation_id": null,
+        "vendor": "acme"
+      },
+      "was": "created",
+      "would_be": "approval required",
+      "direction": "now blocked",
+      "cause": "direct"
+    },
+    {
+      "seq": 215,
+      "ts": 1796228040.0,
+      "op": "pay_invoice",
+      "input": {
+        "agent": "a2",
+        "amount": 227800,
+        "invoice_number": "INV-a2-po023",
+        "po_id": "a2-po023",
+        "vendor": "acme"
+      },
+      "was": "paid",
+      "would_be": "no committed PO for this vendor",
+      "direction": "now blocked",
+      "cause": "its PO is now blocked"
+    },
+    {
+      "seq": 217,
+      "ts": 1796228130.0,
+      "op": "create_po",
+      "input": {
+        "agent": "a1",
+        "amount": 229500,
+        "currency": "USD",
+        "po_id": "a1-po031",
+        "reservation_id": null,
+        "vendor": "globex"
+      },
+      "was": "created",
+      "would_be": "approval required",
+      "direction": "now blocked",
+      "cause": "direct"
+    },
+    {
+      "seq": 218,
+      "ts": 1796229570.0,
+      "op": "pay_invoice",
+      "input": {
+        "agent": "a1",
+        "amount": 229500,
+        "invoice_number": "INV-a1-po031",
+        "po_id": "a1-po031",
+        "vendor": "globex"
+      },
+      "was": "paid",
+      "would_be": "no committed PO for this vendor",
+      "direction": "now blocked",
+      "cause": "its PO is now blocked"
+    },
+    {
+      "seq": 220,
+      "ts": 1796229811.0,
+      "op": "create_po",
+      "input": {
+        "agent": "a1",
+        "amount": 640700,
+        "currency": "USD",
+        "po_id": "a1-po032",
+        "reservation_id": null,
+        "vendor": "acme"
+      },
+      "was": "monthly vendor budget exceeded",
+      "would_be": "created",
+      "direction": "now allowed",
+      "cause": "budget freed by POs now blocked"
+    },
+    {
+      "seq": 225,
+      "ts": 1796231434.0,
+      "op": "create_po",
+      "input": {
+        "agent": "a1",
+        "amount": 197300,
+        "currency": "USD",
+        "po_id": "a1-po035",
+        "reservation_id": null,
+        "vendor": "globex"
+      },
+      "was": "created",
+      "would_be": "approval required",
+      "direction": "now blocked",
+      "cause": "direct"
+    },
+    {
+      "seq": 226,
+      "ts": 1796232000.0,
+      "op": "create_po",
+      "input": {
+        "agent": "a3",
+        "amount": 94500,
+        "currency": "USD",
+        "po_id": "a3-po033",
+        "reservation_id": null,
+        "vendor": "acme"
+      },
+      "was": "monthly vendor budget exceeded",
+      "would_be": "created",
+      "direction": "now allowed",
+      "cause": "budget freed by POs now blocked"
+    },
+    {
+      "seq": 228,
+      "ts": 1796234014.0,
+      "op": "pay_invoice",
+      "input": {
+        "agent": "a1",
+        "amount": 197300,
+        "invoice_number": "INV-a1-po035",
+        "po_id": "a1-po035",
+        "vendor": "globex"
+      },
+      "was": "paid",
+      "would_be": "no committed PO for this vendor",
+      "direction": "now blocked",
+      "cause": "its PO is now blocked"
+    },
+    {
+      "seq": 236,
+      "ts": 1796240400.0,
+      "op": "create_po",
+      "input": {
+        "agent": "a3",
+        "amount": 61600,
+        "currency": "USD",
+        "po_id": "a3-po035",
+        "reservation_id": null,
+        "vendor": "globex"
+      },
+      "was": "monthly vendor budget exceeded",
+      "would_be": "created",
+      "direction": "now allowed",
+      "cause": "budget freed by POs now blocked"
+    },
+    {
+      "seq": 243,
+      "ts": 1796244540.0,
+      "op": "create_po",
+      "input": {
+        "agent": "a1",
+        "amount": 622300,
+        "currency": "USD",
+        "po_id": "a1-po040",
+        "reservation_id": null,
+        "vendor": "globex"
+      },
+      "was": "monthly vendor budget exceeded",
+      "would_be": "created",
+      "direction": "now allowed",
+      "cause": "budget freed by POs now blocked"
+    },
+    {
+      "seq": 253,
+      "ts": 1796254800.0,
+      "op": "create_po",
+      "input": {
+        "agent": "a3",
+        "amount": 83700,
+        "currency": "USD",
+        "po_id": "a3-po037",
+        "reservation_id": null,
+        "vendor": "acme"
+      },
+      "was": "monthly vendor budget exceeded",
+      "would_be": "created",
+      "direction": "now allowed",
+      "cause": "budget freed by POs now blocked"
+    },
+    {
+      "seq": 267,
+      "ts": 1796271720.0,
+      "op": "create_po",
+      "input": {
+        "agent": "a2",
+        "amount": 640800,
+        "currency": "USD",
+        "po_id": "a2-po037",
+        "reservation_id": null,
+        "vendor": "globex"
+      },
+      "was": "monthly vendor budget exceeded",
+      "would_be": "created",
+      "direction": "now allowed",
+      "cause": "budget freed by POs now blocked"
+    },
+    {
+      "seq": 271,
+      "ts": 1796275620.0,
+      "op": "create_po",
+      "input": {
+        "agent": "a3",
+        "amount": 522900,
+        "currency": "USD",
+        "po_id": "a3-po041",
+        "reservation_id": null,
+        "vendor": "acme"
+      },
+      "was": "monthly vendor budget exceeded",
+      "would_be": "created",
+      "direction": "now allowed",
+      "cause": "budget freed by POs now blocked"
+    },
+    {
+      "seq": 279,
+      "ts": 1796282400.0,
+      "op": "create_po",
+      "input": {
+        "agent": "a1",
+        "amount": 32500,
+        "currency": "USD",
+        "po_id": "a1-po049",
+        "reservation_id": null,
+        "vendor": "globex"
+      },
+      "was": "monthly vendor budget exceeded",
+      "would_be": "created",
+      "direction": "now allowed",
+      "cause": "budget freed by POs now blocked"
+    },
+    {
+      "seq": 281,
+      "ts": 1796283600.0,
+      "op": "create_po",
+      "input": {
+        "agent": "a2",
+        "amount": 25500,
+        "currency": "USD",
+        "po_id": "a2-po041",
+        "reservation_id": null,
+        "vendor": "globex"
+      },
+      "was": "monthly vendor budget exceeded",
+      "would_be": "created",
+      "direction": "now allowed",
+      "cause": "budget freed by POs now blocked"
+    },
+    {
+      "seq": 301,
+      "ts": 1796305200.0,
+      "op": "create_po",
+      "input": {
+        "agent": "a2",
+        "amount": 37400,
+        "currency": "USD",
+        "po_id": "a2-po050",
+        "reservation_id": null,
+        "vendor": "globex"
+      },
+      "was": "monthly vendor budget exceeded",
+      "would_be": "created",
+      "direction": "now allowed",
+      "cause": "budget freed by POs now blocked"
+    }
+  ],
+  "flip_summary": {
+    "create_po now blocked: approval required": 14,
+    "pay_invoice now blocked: no committed PO for this vendor (its PO is now blocked)": 14,
+    "create_po now allowed: created (budget freed by POs now blocked)": 10
+  },
+  "spend_cents": {
+    "acme 2026-12": {
+      "recorded": 9983100,
+      "proposed": 9974800
+    },
+    "globex 2026-12": {
+      "recorded": 9982900,
+      "proposed": 9995000
+    }
+  },
+  "pending_approvals": {
+    "still_valid": [
+      {
+        "approval_id": "5883cdff-8883-4b06-b605-15d5b9739a73",
+        "po_id": "a1-po032",
+        "role": "director",
+        "amount": 640700,
+        "granted_under": "exp-v1",
+        "problems": []
+      },
+      {
+        "approval_id": "1e2d23b6-7985-4c11-b29f-1ff0cdb09e88",
+        "po_id": "a1-po040",
+        "role": "director",
+        "amount": 622300,
+        "granted_under": "exp-v1",
+        "problems": []
+      },
+      {
+        "approval_id": "f4ad3413-99e5-473d-80d7-c2a6217a0759",
+        "po_id": "a2-po037",
+        "role": "director",
+        "amount": 640800,
+        "granted_under": "exp-v1",
+        "problems": []
+      },
+      {
+        "approval_id": "6806337f-3639-4200-aac2-f6c2ae305f5b",
+        "po_id": "a3-po041",
+        "role": "director",
+        "amount": 522900,
+        "granted_under": "exp-v1",
+        "problems": []
+      },
+      {
+        "approval_id": "73f6e00a-0e2e-4432-871c-6fef397281cb",
+        "po_id": "a2-po038",
+        "role": "director",
+        "amount": 515500,
+        "granted_under": "exp-v1",
+        "problems": []
+      },
+      {
+        "approval_id": "38e56172-3586-4a51-8ec0-f0223cdc8767",
+        "po_id": "a3-po047",
+        "role": "director",
+        "amount": 644100,
+        "granted_under": "exp-v1",
+        "problems": []
+      },
+      {
+        "approval_id": "769ff369-9e93-40be-b916-f3211e6f6bf2",
+        "po_id": "a2-po052",
+        "role": "director",
+        "amount": 670400,
+        "granted_under": "exp-v1",
+        "problems": []
+      },
+      {
+        "approval_id": "776061d7-0113-42f0-b931-14e425482f4c",
+        "po_id": "a2-po054",
+        "role": "director",
+        "amount": 555700,
+        "granted_under": "exp-v1",
+        "problems": []
+      },
+      {
+        "approval_id": "ed78c97c-4cd7-4468-9a88-c26d120b2c03",
+        "po_id": "a3-po053",
+        "role": "director",
+        "amount": 688500,
+        "granted_under": "exp-v1",
+        "problems": []
+      },
+      {
+        "approval_id": "49687971-3e4a-4ce3-a269-53f773b0df5a",
+        "po_id": "a1-po061",
+        "role": "director",
+        "amount": 695300,
+        "granted_under": "exp-v1",
+        "problems": []
+      },
+      {
+        "approval_id": "e6259233-52d1-4aea-9cce-276e05b6fcac",
+        "po_id": "a3-po055",
+        "role": "director",
+        "amount": 582400,
+        "granted_under": "exp-v1",
+        "problems": []
+      },
+      {
+        "approval_id": "6b98ee0f-3488-44ab-b812-872058f95864",
+        "po_id": "a3-po058",
+        "role": "director",
+        "amount": 523400,
+        "granted_under": "exp-v1",
+        "problems": []
+      }
+    ],
+    "needs_reapproval": [
+      {
+        "approval_id": "188d72b9-4e7b-4b3c-8878-9ada132e44f7",
+        "po_id": "a1-po039",
+        "role": "manager",
+        "amount": 270800,
+        "granted_under": "exp-v1",
+        "problems": [
+          "role 'manager' not accepted by policy exp-v2"
+        ]
+      },
+      {
+        "approval_id": "f8c1b638-5e1b-409c-9ffc-e14c29b076b6",
+        "po_id": "a1-po041",
+        "role": "manager",
+        "amount": 263100,
+        "granted_under": "exp-v1",
+        "problems": [
+          "role 'manager' not accepted by policy exp-v2"
+        ]
+      },
+      {
+        "approval_id": "11618b03-632c-4c38-9df8-4cd21d7377e4",
+        "po_id": "a2-po036",
+        "role": "manager",
+        "amount": 277600,
+        "granted_under": "exp-v1",
+        "problems": [
+          "role 'manager' not accepted by policy exp-v2"
+        ]
+      },
+      {
+        "approval_id": "bba23515-35a4-47cf-bf94-db0ea00aeded",
+        "po_id": "a1-po046",
+        "role": "manager",
+        "amount": 392400,
+        "granted_under": "exp-v1",
+        "problems": [
+          "role 'manager' not accepted by policy exp-v2"
+        ]
+      },
+      {
+        "approval_id": "54ad4545-1ba7-4036-8d24-b9f353774435",
+        "po_id": "a3-po042",
+        "role": "manager",
+        "amount": 496400,
+        "granted_under": "exp-v1",
+        "problems": [
+          "role 'manager' not accepted by policy exp-v2"
+        ]
+      },
+      {
+        "approval_id": "0b7f01cd-8e4f-44b5-86e5-1151dbe1449a",
+        "po_id": "a1-po052",
+        "role": "manager",
+        "amount": 279000,
+        "granted_under": "exp-v1",
+        "problems": [
+          "role 'manager' not accepted by policy exp-v2"
+        ]
+      },
+      {
+        "approval_id": "a5e57e7e-d6f9-4474-ada2-192057fb7334",
+        "po_id": "a1-po053",
+        "role": "manager",
+        "amount": 401400,
+        "granted_under": "exp-v1",
+        "problems": [
+          "role 'manager' not accepted by policy exp-v2"
+        ]
+      },
+      {
+        "approval_id": "0ea2d06a-01b6-4f09-bc4d-7242f19ee7e7",
+        "po_id": "a1-po054",
+        "role": "manager",
+        "amount": 471200,
+        "granted_under": "exp-v1",
+        "problems": [
+          "role 'manager' not accepted by policy exp-v2"
+        ]
+      },
+      {
+        "approval_id": "1940a6fa-5e02-4d4f-a489-491bc51a1baa",
+        "po_id": "a2-po048",
+        "role": "manager",
+        "amount": 397400,
+        "granted_under": "exp-v1",
+        "problems": [
+          "role 'manager' not accepted by policy exp-v2"
+        ]
+      },
+      {
+        "approval_id": "3cfd5ab2-eb57-4b49-baa2-8dd04db7e71c",
+        "po_id": "a3-po051",
+        "role": "manager",
+        "amount": 457400,
+        "granted_under": "exp-v1",
+        "problems": [
+          "role 'manager' not accepted by policy exp-v2"
+        ]
+      },
+      {
+        "approval_id": "1551f6ae-ce46-4f4e-bdde-37d857e30223",
+        "po_id": "a1-po060",
+        "role": "manager",
+        "amount": 426500,
+        "granted_under": "exp-v1",
+        "problems": [
+          "role 'manager' not accepted by policy exp-v2"
+        ]
+      },
+      {
+        "approval_id": "7e577178-f9d1-44b9-a126-e4085cc37168",
+        "po_id": "a3-po052",
+        "role": "manager",
+        "amount": 488100,
+        "granted_under": "exp-v1",
+        "problems": [
+          "role 'manager' not accepted by policy exp-v2"
+        ]
+      },
+      {
+        "approval_id": "a284c3d7-3408-4bf5-90cf-81302e639500",
+        "po_id": "a1-po062",
+        "role": "manager",
+        "amount": 288000,
+        "granted_under": "exp-v1",
+        "problems": [
+          "role 'manager' not accepted by policy exp-v2"
+        ]
+      },
+      {
+        "approval_id": "64b9a287-3785-456e-9a4d-e110375d3357",
+        "po_id": "a2-po062",
+        "role": "manager",
+        "amount": 305200,
+        "granted_under": "exp-v1",
+        "problems": [
+          "role 'manager' not accepted by policy exp-v2"
+        ]
+      },
+      {
+        "approval_id": "b8ab6251-8168-4a06-b763-de87a9c18e94",
+        "po_id": "a1-po063",
+        "role": "manager",
+        "amount": 461000,
+        "granted_under": "exp-v1",
+        "problems": [
+          "role 'manager' not accepted by policy exp-v2"
+        ]
+      },
+      {
+        "approval_id": "c577f5ce-9fc4-44cc-9476-4169463d19d0",
+        "po_id": "a3-po065",
+        "role": "manager",
+        "amount": 277800,
+        "granted_under": "exp-v1",
+        "problems": [
+          "role 'manager' not accepted by policy exp-v2"
+        ]
+      },
+      {
+        "approval_id": "852808c3-a3fa-4933-8be8-1caafb33f002",
+        "po_id": "a2-po064",
+        "role": "manager",
+        "amount": 496500,
+        "granted_under": "exp-v1",
+        "problems": [
+          "role 'manager' not accepted by policy exp-v2"
+        ]
+      }
+    ]
+  }
+}
