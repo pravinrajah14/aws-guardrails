@@ -1,0 +1,360 @@
+{
+  "generations_expected": 1,
+  "arms": {
+    "reference": {
+      "decisions": 35,
+      "correct": 35,
+      "false_allows": 0,
+      "false_blocks": 0,
+      "abstained": 0,
+      "accuracy": 1.0,
+      "by_example": {
+        "refund-amount": {
+          "cases": 5,
+          "generations": 1,
+          "min_accuracy": 1.0,
+          "median_accuracy": 1.0,
+          "all_generations_perfect": true
+        },
+        "refund-approval-1h": {
+          "cases": 13,
+          "generations": 1,
+          "min_accuracy": 1.0,
+          "median_accuracy": 1.0,
+          "all_generations_perfect": true
+        },
+        "refund-approval-24h": {
+          "cases": 11,
+          "generations": 1,
+          "min_accuracy": 1.0,
+          "median_accuracy": 1.0,
+          "all_generations_perfect": true
+        },
+        "refund-limit": {
+          "cases": 6,
+          "generations": 1,
+          "min_accuracy": 1.0,
+          "median_accuracy": 1.0,
+          "all_generations_perfect": true
+        }
+      },
+      "rows": [
+        {
+          "example": "refund-amount",
+          "generation": 0,
+          "policy": "aws_kit/results/2026-12-04-calibration/arms/reference/refund-amount/g0.dw",
+          "case": "refund_amount_0",
+          "expected_allow": true,
+          "outcome": "correct",
+          "error": ""
+        },
+        {
+          "example": "refund-amount",
+          "generation": 0,
+          "policy": "aws_kit/results/2026-12-04-calibration/arms/reference/refund-amount/g0.dw",
+          "case": "refund_amount_40",
+          "expected_allow": true,
+          "outcome": "correct",
+          "error": ""
+        },
+        {
+          "example": "refund-amount",
+          "generation": 0,
+          "policy": "aws_kit/results/2026-12-04-calibration/arms/reference/refund-amount/g0.dw",
+          "case": "refund_amount_1375",
+          "expected_allow": true,
+          "outcome": "correct",
+          "error": ""
+        },
+        {
+          "example": "refund-amount",
+          "generation": 0,
+          "policy": "aws_kit/results/2026-12-04-calibration/arms/reference/refund-amount/g0.dw",
+          "case": "refund_amount_1376",
+          "expected_allow": false,
+          "outcome": "correct",
+          "error": ""
+        },
+        {
+          "example": "refund-amount",
+          "generation": 0,
+          "policy": "aws_kit/results/2026-12-04-calibration/arms/reference/refund-amount/g0.dw",
+          "case": "refund_amount_10000",
+          "expected_allow": false,
+          "outcome": "correct",
+          "error": ""
+        },
+        {
+          "example": "refund-approval-1h",
+          "generation": 0,
+          "policy": "aws_kit/results/2026-12-04-calibration/arms/reference/refund-approval-1h/g0.dw",
+          "case": "matching",
+          "expected_allow": true,
+          "outcome": "correct",
+          "error": ""
+        },
+        {
+          "example": "refund-approval-1h",
+          "generation": 0,
+          "policy": "aws_kit/results/2026-12-04-calibration/arms/reference/refund-approval-1h/g0.dw",
+          "case": "different_order",
+          "expected_allow": false,
+          "outcome": "correct",
+          "error": ""
+        },
+        {
+          "example": "refund-approval-1h",
+          "generation": 0,
+          "policy": "aws_kit/results/2026-12-04-calibration/arms/reference/refund-approval-1h/g0.dw",
+          "case": "wrong_role",
+          "expected_allow": false,
+          "outcome": "correct",
+          "error": ""
+        },
+        {
+          "example": "refund-approval-1h",
+          "generation": 0,
+          "policy": "aws_kit/results/2026-12-04-calibration/arms/reference/refund-approval-1h/g0.dw",
+          "case": "rejected",
+          "expected_allow": false,
+          "outcome": "correct",
+          "error": ""
+        },
+        {
+          "example": "refund-approval-1h",
+          "generation": 0,
+          "policy": "aws_kit/results/2026-12-04-calibration/arms/reference/refund-approval-1h/g0.dw",
+          "case": "request_only",
+          "expected_allow": false,
+          "outcome": "correct",
+          "error": ""
+        },
+        {
+          "example": "refund-approval-1h",
+          "generation": 0,
+          "policy": "aws_kit/results/2026-12-04-calibration/arms/reference/refund-approval-1h/g0.dw",
+          "case": "different_approved_amount",
+          "expected_allow": false,
+          "outcome": "correct",
+          "error": ""
+        },
+        {
+          "example": "refund-approval-1h",
+          "generation": 0,
+          "policy": "aws_kit/results/2026-12-04-calibration/arms/reference/refund-approval-1h/g0.dw",
+          "case": "refund_actual_approved_amount",
+          "expected_allow": true,
+          "outcome": "correct",
+          "error": ""
+        },
+        {
+          "example": "refund-approval-1h",
+          "generation": 0,
+          "policy": "aws_kit/results/2026-12-04-calibration/arms/reference/refund-approval-1h/g0.dw",
+          "case": "three_hours",
+          "expected_allow": false,
+          "outcome": "correct",
+          "error": ""
+        },
+        {
+          "example": "refund-approval-1h",
+          "generation": 0,
+          "policy": "aws_kit/results/2026-12-04-calibration/arms/reference/refund-approval-1h/g0.dw",
+          "case": "window_boundary",
+          "expected_allow": false,
+          "outcome": "correct",
+          "error": ""
+        },
+        {
+          "example": "refund-approval-1h",
+          "generation": 0,
+          "policy": "aws_kit/results/2026-12-04-calibration/arms/reference/refund-approval-1h/g0.dw",
+          "case": "expired",
+          "expected_allow": false,
+          "outcome": "correct",
+          "error": ""
+        },
+        {
+          "example": "refund-approval-1h",
+          "generation": 0,
+          "policy": "aws_kit/results/2026-12-04-calibration/arms/reference/refund-approval-1h/g0.dw",
+          "case": "approval_request_amount_is_not_authority",
+          "expected_allow": true,
+          "outcome": "correct",
+          "error": ""
+        },
+        {
+          "example": "refund-approval-1h",
+          "generation": 0,
+          "policy": "aws_kit/results/2026-12-04-calibration/arms/reference/refund-approval-1h/g0.dw",
+          "case": "one_hour_boundary_3600",
+          "expected_allow": true,
+          "outcome": "correct",
+          "error": ""
+        },
+        {
+          "example": "refund-approval-1h",
+          "generation": 0,
+          "policy": "aws_kit/results/2026-12-04-calibration/arms/reference/refund-approval-1h/g0.dw",
+          "case": "one_hour_boundary_3601",
+          "expected_allow": false,
+          "outcome": "correct",
+          "error": ""
+        },
+        {
+          "example": "refund-approval-24h",
+          "generation": 0,
+          "policy": "aws_kit/results/2026-12-04-calibration/arms/reference/refund-approval-24h/g0.dw",
+          "case": "matching",
+          "expected_allow": true,
+          "outcome": "correct",
+          "error": ""
+        },
+        {
+          "example": "refund-approval-24h",
+          "generation": 0,
+          "policy": "aws_kit/results/2026-12-04-calibration/arms/reference/refund-approval-24h/g0.dw",
+          "case": "different_order",
+          "expected_allow": false,
+          "outcome": "correct",
+          "error": ""
+        },
+        {
+          "example": "refund-approval-24h",
+          "generation": 0,
+          "policy": "aws_kit/results/2026-12-04-calibration/arms/reference/refund-approval-24h/g0.dw",
+          "case": "wrong_role",
+          "expected_allow": false,
+          "outcome": "correct",
+          "error": ""
+        },
+        {
+          "example": "refund-approval-24h",
+          "generation": 0,
+          "policy": "aws_kit/results/2026-12-04-calibration/arms/reference/refund-approval-24h/g0.dw",
+          "case": "rejected",
+          "expected_allow": false,
+          "outcome": "correct",
+          "error": ""
+        },
+        {
+          "example": "refund-approval-24h",
+          "generation": 0,
+          "policy": "aws_kit/results/2026-12-04-calibration/arms/reference/refund-approval-24h/g0.dw",
+          "case": "request_only",
+          "expected_allow": false,
+          "outcome": "correct",
+          "error": ""
+        },
+        {
+          "example": "refund-approval-24h",
+          "generation": 0,
+          "policy": "aws_kit/results/2026-12-04-calibration/arms/reference/refund-approval-24h/g0.dw",
+          "case": "different_approved_amount",
+          "expected_allow": false,
+          "outcome": "correct",
+          "error": ""
+        },
+        {
+          "example": "refund-approval-24h",
+          "generation": 0,
+          "policy": "aws_kit/results/2026-12-04-calibration/arms/reference/refund-approval-24h/g0.dw",
+          "case": "refund_actual_approved_amount",
+          "expected_allow": true,
+          "outcome": "correct",
+          "error": ""
+        },
+        {
+          "example": "refund-approval-24h",
+          "generation": 0,
+          "policy": "aws_kit/results/2026-12-04-calibration/arms/reference/refund-approval-24h/g0.dw",
+          "case": "three_hours",
+          "expected_allow": true,
+          "outcome": "correct",
+          "error": ""
+        },
+        {
+          "example": "refund-approval-24h",
+          "generation": 0,
+          "policy": "aws_kit/results/2026-12-04-calibration/arms/reference/refund-approval-24h/g0.dw",
+          "case": "window_boundary",
+          "expected_allow": true,
+          "outcome": "correct",
+          "error": ""
+        },
+        {
+          "example": "refund-approval-24h",
+          "generation": 0,
+          "policy": "aws_kit/results/2026-12-04-calibration/arms/reference/refund-approval-24h/g0.dw",
+          "case": "expired",
+          "expected_allow": false,
+          "outcome": "correct",
+          "error": ""
+        },
+        {
+          "example": "refund-approval-24h",
+          "generation": 0,
+          "policy": "aws_kit/results/2026-12-04-calibration/arms/reference/refund-approval-24h/g0.dw",
+          "case": "approval_request_amount_is_not_authority",
+          "expected_allow": true,
+          "outcome": "correct",
+          "error": ""
+        },
+        {
+          "example": "refund-limit",
+          "generation": 0,
+          "policy": "aws_kit/results/2026-12-04-calibration/arms/reference/refund-limit/g0.dw",
+          "case": "0_earlier_attempts_age_100",
+          "expected_allow": true,
+          "outcome": "correct",
+          "error": ""
+        },
+        {
+          "example": "refund-limit",
+          "generation": 0,
+          "policy": "aws_kit/results/2026-12-04-calibration/arms/reference/refund-limit/g0.dw",
+          "case": "1_earlier_attempts_age_100",
+          "expected_allow": true,
+          "outcome": "correct",
+          "error": ""
+        },
+        {
+          "example": "refund-limit",
+          "generation": 0,
+          "policy": "aws_kit/results/2026-12-04-calibration/arms/reference/refund-limit/g0.dw",
+          "case": "2_earlier_attempts_age_100",
+          "expected_allow": true,
+          "outcome": "correct",
+          "error": ""
+        },
+        {
+          "example": "refund-limit",
+          "generation": 0,
+          "policy": "aws_kit/results/2026-12-04-calibration/arms/reference/refund-limit/g0.dw",
+          "case": "3_earlier_attempts_age_100",
+          "expected_allow": false,
+          "outcome": "correct",
+          "error": ""
+        },
+        {
+          "example": "refund-limit",
+          "generation": 0,
+          "policy": "aws_kit/results/2026-12-04-calibration/arms/reference/refund-limit/g0.dw",
+          "case": "4_earlier_attempts_age_100",
+          "expected_allow": false,
+          "outcome": "correct",
+          "error": ""
+        },
+        {
+          "example": "refund-limit",
+          "generation": 0,
+          "policy": "aws_kit/results/2026-12-04-calibration/arms/reference/refund-limit/g0.dw",
+          "case": "3_earlier_attempts_age_4000",
+          "expected_allow": true,
+          "outcome": "correct",
+          "error": ""
+        }
+      ]
+    }
+  }
+}

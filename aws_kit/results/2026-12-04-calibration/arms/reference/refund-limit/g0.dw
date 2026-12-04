@@ -1,0 +1,17 @@
+def temporal count_formerly(?w, ?s) {
+    count for ($t: Timepoint). where (formerly within ?w (?s && tp($t)))
+};
+
+@id("allow_by_default")
+permit (principal, action == Drupe::Action::"IssueRefund", resource);
+
+@id("limit_3_per_1h")
+forbid (principal, action == Drupe::Action::"IssueRefund", resource)
+when temporal {
+    exists (n: Long). (
+        (count_formerly(1h, Drupe::Action::"IssueRefund"::request{
+            input.amount: _, input.customer: _, input.order_id: _
+        })) == n
+        && n >= 4
+    )
+};

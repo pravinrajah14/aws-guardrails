@@ -1,0 +1,6 @@
+@id("allow_by_default")
+permit (principal, action == Drupe::Action::"IssueRefund", resource);
+
+@id("block_when_condition")
+forbid (principal, action == Drupe::Action::"IssueRefund", resource)
+when { context.input.amount > 1375 };

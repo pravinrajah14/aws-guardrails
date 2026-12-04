@@ -158,11 +158,10 @@ class Subject:
         snap.backup(self.conn)
 
     def observable(self):
-        res = self.conn.execute(
-            "SELECT po_id, vendor, amount, period FROM reservations WHERE status='committed'"
-        ).fetchall()
-        pays = self.conn.execute("SELECT vendor, invoice_number, amount, po_id FROM payments").fetchall()
-        return sorted(tuple(r) for r in res), sorted(tuple(p) for p in pays)
+        return self.ledger.committed_pos(), self.ledger.payment_rows()
+
+    def close(self):
+        self.conn.close()
 
 
 def step(spec: Spec, subj: Subject, op: Op):
@@ -277,12 +276,16 @@ def exhaustive(ledger_cls, depth: int, max_findings: int = 20, report: Report | 
     return report
 
 
-def random_walks(ledger_cls, count: int, length: int, seed: int = 0, report: Report | None = None) -> Report:
+def random_walks(
+    ledger_cls, count: int, length: int, seed: int = 0, report: Report | None = None, subject_factory=None
+) -> Report:
+    """``subject_factory`` builds any object with ``ledger``, ``observable()`` and ``close()`` (default: SQLite)."""
     report = report or Report()
+    subject_factory = subject_factory or (lambda: Subject(ledger_cls))
     rng = random.Random(seed)
     start = time.perf_counter()
     for _ in range(count):
-        spec, subj, seq = Spec(), Subject(ledger_cls), []
+        spec, subj, seq = Spec(), subject_factory(), []
         for _ in range(length):
             op = rng.choice(ALPHABET)
             seq.append(op.name)
@@ -292,7 +295,7 @@ def random_walks(ledger_cls, count: int, length: int, seed: int = 0, report: Rep
                 report.findings.append(finding)
                 break
         report.random_sequences += 1
-        subj.conn.close()
+        subj.close()
         if report.findings:
             break
     report.seconds += time.perf_counter() - start

@@ -403,6 +403,14 @@ class Ledger:
 
     # -- reading -------------------------------------------------------------------------
 
+    def committed_pos(self) -> list[tuple]:
+        rows = self._conn().execute("SELECT po_id, vendor, amount, period FROM reservations WHERE status='committed'")
+        return sorted(tuple(r) for r in rows)
+
+    def payment_rows(self) -> list[tuple]:
+        rows = self._conn().execute("SELECT vendor, invoice_number, amount, po_id FROM payments")
+        return sorted(tuple(r) for r in rows)
+
     def rows(self, table: str) -> list[dict]:
         if table not in {"reservations", "approvals", "payments", "audit"}:
             raise ValueError(table)

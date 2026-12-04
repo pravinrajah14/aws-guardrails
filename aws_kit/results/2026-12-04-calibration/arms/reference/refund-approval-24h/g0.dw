@@ -1,0 +1,10 @@
+@id("requires_requestapproval")
+permit (principal, action == Drupe::Action::"IssueRefund", resource)
+when temporal {
+    formerly within 24h Drupe::Action::"RequestApproval"::response{
+            input.order_id: context.input.order_id,
+            output.approved: true,
+            output.approver_role: "manager",
+            output.approved_amount: context.input.amount
+        }
+};

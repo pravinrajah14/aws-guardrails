@@ -36,7 +36,9 @@ to a deployment.
   3,000 random walks of 16 steps, against both the real ledger and an independent reference
   specification. The alphabet is chosen to hit budget boundaries, approval binding, revocation,
   expiry, month rollover, the policy tightening, invoice reuse and PO replays. After every step
-  the two must agree on the decision and on the resulting POs and payments. They do.
+  the two must agree on the decision and on the resulting POs and payments. They do, and also
+  to depth 5 (3.2 million sequences, run before the audit log gained revocation entries, a
+  change that touches no decision).
   Its first run found a real bug, now fixed: replaying a PO id with a different currency was
   accepted as an idempotent replay.
 - `mutation.py` plants 15 known bugs in the ledger, for example a missing role check, an
@@ -61,7 +63,7 @@ an operator would want to see before making that change.
 
 ## Run it
 
-    uv run pytest -q procurement            # 51 tests; dogwood tests skip without DOGWOOD
+    uv run pytest -q procurement            # 59 tests; dogwood tests skip without DOGWOOD
     uv run python -m procurement.bounded_check --depth 4 --random 3000
     uv run python -m procurement.mutation
     uv run python -m procurement.z3_budget_protocol --agents 6
@@ -76,6 +78,7 @@ the `experimental-arithmetic` feature, and is skipped without one.
 
 - `rules.py`: the rule as data, two versions.
 - `ledger.py`: the shared ledger (SQLite, serializable transactions, audit log).
+- `ledger_dynamodb.py`: the same ledger on DynamoDB, for deployment (see `aws_kit/`).
 - `temporal_policy.py`, `dogwood/`: the best session-scoped Dogwood policies for the same rule.
 - `agentcore_sim.py`: AgentCore session behavior (409 on policy change, 24-hour window) around `dogwood replay`.
 - `world.py`, `scenario.py`, `arms.py`, `oracle.py`, `experiment.py`: the fake ERP and approvers, the scripted agents, the two enforcement arms, the independent judge, and the runner.
