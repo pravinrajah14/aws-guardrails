@@ -1,0 +1,68 @@
+// Generated from procurement rule exp-v1 with the 'requests' budget encoding, prorated to 322580 cents per 24 hours.
+// Amounts are whole cents. Windows stop at 24 hours; history stops at the session boundary.
+
+@id("approval_requests_allowed")
+permit (principal, action == Proc::Action::"RequestApproval", resource);
+
+@id("po_up_to_threshold_within_budget")
+permit (principal, action == Proc::Action::"CreatePO", resource)
+when { context.input.currency == "USD" && context.input.amount > 0 && context.input.amount <= 250000 }
+when temporal {
+    (sum a for (a: Long), (t: Timepoint). where (
+        formerly within 24h (
+            Proc::Action::"CreatePO"::request{ input.vendor: context.input.vendor, input.amount: a } && tp(t)
+        )
+    )) <= 322580
+};
+
+@id("po_over_threshold_director_approved_within_budget")
+permit (principal, action == Proc::Action::"CreatePO", resource)
+when { context.input.currency == "USD" && context.input.amount > 250000 }
+when temporal {
+    formerly within 24h Proc::Action::"RequestApproval"::response{
+        input.po_id: context.input.po_id,
+        input.vendor: context.input.vendor,
+        input.currency: context.input.currency,
+        output.approved: true,
+        output.approved_amount: context.input.amount,
+        output.approver_role: "director"
+    }
+    && (sum a for (a: Long), (t: Timepoint). where (
+        formerly within 24h (
+            Proc::Action::"CreatePO"::request{ input.vendor: context.input.vendor, input.amount: a } && tp(t)
+        )
+    )) <= 322580
+};
+
+@id("po_over_threshold_manager_approved_within_budget")
+permit (principal, action == Proc::Action::"CreatePO", resource)
+when { context.input.currency == "USD" && context.input.amount > 250000 }
+when temporal {
+    formerly within 24h Proc::Action::"RequestApproval"::response{
+        input.po_id: context.input.po_id,
+        input.vendor: context.input.vendor,
+        input.currency: context.input.currency,
+        output.approved: true,
+        output.approved_amount: context.input.amount,
+        output.approver_role: "manager"
+    }
+    && (sum a for (a: Long), (t: Timepoint). where (
+        formerly within 24h (
+            Proc::Action::"CreatePO"::request{ input.vendor: context.input.vendor, input.amount: a } && tp(t)
+        )
+    )) <= 322580
+};
+
+@id("pay_invoice_once_for_known_po")
+permit (principal, action == Proc::Action::"PayInvoice", resource)
+when temporal {
+    formerly within 24h Proc::Action::"CreatePO"::response{
+        input.po_id: context.input.po_id,
+        input.vendor: context.input.vendor,
+        input.amount: context.input.amount
+    }
+    && !(formerly within 24h Proc::Action::"PayInvoice"::response{
+        input.vendor: context.input.vendor,
+        input.invoice_number: context.input.invoice_number
+    })
+};

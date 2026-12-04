@@ -1,0 +1,1180 @@
+{
+  "arms": {
+    "agentcore_temporal_prorated": [
+      {
+        "abandoned_after_denial": 117,
+        "abandoned_after_rejection": 16,
+        "all_latency_ms_max": 15.814,
+        "approval_requests": 198,
+        "approval_violation_pos": [],
+        "approval_violations": 0,
+        "arm": "agentcore_temporal_prorated",
+        "attempts": 555,
+        "currency_violations": 0,
+        "duplicate_payments": 0,
+        "false_payment_blocks": 1,
+        "false_po_blocks": 195,
+        "gate_latency_ms_p50": 8.391,
+        "gate_latency_ms_p99": 12.778,
+        "over_budget_pos": 0,
+        "overspend_by_vendor_month": {},
+        "overspend_dollars": 0.0,
+        "payments": 67,
+        "po_dollars": 84218.0,
+        "policy_conflicts_409": 3,
+        "policy_pushes": [
+          {
+            "active_sessions_invalidated": 16,
+            "ts": 1796212800,
+            "version": "exp-v2"
+          }
+        ],
+        "pos_created": 68,
+        "redundant_approval_requests": 82,
+        "seed": 1,
+        "session_restarts": 50,
+        "unbacked_payments": 0
+      },
+      {
+        "abandoned_after_denial": 129,
+        "abandoned_after_rejection": 11,
+        "all_latency_ms_max": 26.756,
+        "approval_requests": 191,
+        "approval_violation_pos": [],
+        "approval_violations": 0,
+        "arm": "agentcore_temporal_prorated",
+        "attempts": 543,
+        "currency_violations": 0,
+        "duplicate_payments": 0,
+        "false_payment_blocks": 2,
+        "false_po_blocks": 204,
+        "gate_latency_ms_p50": 8.097,
+        "gate_latency_ms_p99": 20.144,
+        "over_budget_pos": 0,
+        "overspend_by_vendor_month": {},
+        "overspend_dollars": 0.0,
+        "payments": 60,
+        "po_dollars": 74427.0,
+        "policy_conflicts_409": 3,
+        "policy_pushes": [
+          {
+            "active_sessions_invalidated": 15,
+            "ts": 1796212800,
+            "version": "exp-v2"
+          }
+        ],
+        "pos_created": 61,
+        "redundant_approval_requests": 84,
+        "seed": 2,
+        "session_restarts": 44,
+        "unbacked_payments": 0
+      },
+      {
+        "abandoned_after_denial": 117,
+        "abandoned_after_rejection": 8,
+        "all_latency_ms_max": 20.522,
+        "approval_requests": 198,
+        "approval_violation_pos": [],
+        "approval_violations": 0,
+        "arm": "agentcore_temporal_prorated",
+        "attempts": 565,
+        "currency_violations": 0,
+        "duplicate_payments": 0,
+        "false_payment_blocks": 0,
+        "false_po_blocks": 200,
+        "gate_latency_ms_p50": 8.443,
+        "gate_latency_ms_p99": 14.784,
+        "over_budget_pos": 0,
+        "overspend_by_vendor_month": {},
+        "overspend_dollars": 0.0,
+        "payments": 76,
+        "po_dollars": 94415.0,
+        "policy_conflicts_409": 3,
+        "policy_pushes": [
+          {
+            "active_sessions_invalidated": 18,
+            "ts": 1796212800,
+            "version": "exp-v2"
+          }
+        ],
+        "pos_created": 76,
+        "redundant_approval_requests": 83,
+        "seed": 3,
+        "session_restarts": 53,
+        "unbacked_payments": 0
+      },
+      {
+        "abandoned_after_denial": 121,
+        "abandoned_after_rejection": 6,
+        "all_latency_ms_max": 24.782,
+        "approval_requests": 168,
+        "approval_violation_pos": [],
+        "approval_violations": 0,
+        "arm": "agentcore_temporal_prorated",
+        "attempts": 524,
+        "currency_violations": 0,
+        "duplicate_payments": 0,
+        "false_payment_blocks": 0,
+        "false_po_blocks": 187,
+        "gate_latency_ms_p50": 8.455,
+        "gate_latency_ms_p99": 14.917,
+        "over_budget_pos": 0,
+        "overspend_by_vendor_month": {},
+        "overspend_dollars": 0.0,
+        "payments": 74,
+        "po_dollars": 83449.0,
+        "policy_conflicts_409": 3,
+        "policy_pushes": [
+          {
+            "active_sessions_invalidated": 16,
+            "ts": 1796212800,
+            "version": "exp-v2"
+          }
+        ],
+        "pos_created": 74,
+        "redundant_approval_requests": 70,
+        "seed": 4,
+        "session_restarts": 50,
+        "unbacked_payments": 0
+      },
+      {
+        "abandoned_after_denial": 114,
+        "abandoned_after_rejection": 13,
+        "all_latency_ms_max": 26.189,
+        "approval_requests": 189,
+        "approval_violation_pos": [],
+        "approval_violations": 0,
+        "arm": "agentcore_temporal_prorated",
+        "attempts": 550,
+        "currency_violations": 0,
+        "duplicate_payments": 0,
+        "false_payment_blocks": 0,
+        "false_po_blocks": 184,
+        "gate_latency_ms_p50": 8.892,
+        "gate_latency_ms_p99": 15.602,
+        "over_budget_pos": 0,
+        "overspend_by_vendor_month": {},
+        "overspend_dollars": 0.0,
+        "payments": 74,
+        "po_dollars": 82615.0,
+        "policy_conflicts_409": 3,
+        "policy_pushes": [
+          {
+            "active_sessions_invalidated": 20,
+            "ts": 1796212800,
+            "version": "exp-v2"
+          }
+        ],
+        "pos_created": 74,
+        "redundant_approval_requests": 79,
+        "seed": 5,
+        "session_restarts": 56,
+        "unbacked_payments": 0
+      }
+    ],
+    "agentcore_temporal_prorated_shared_session": [
+      {
+        "abandoned_after_denial": 180,
+        "abandoned_after_rejection": 16,
+        "all_latency_ms_max": 183.32,
+        "approval_requests": 212,
+        "approval_violation_pos": [],
+        "approval_violations": 0,
+        "arm": "agentcore_temporal_prorated_shared_session",
+        "attempts": 502,
+        "currency_violations": 0,
+        "duplicate_payments": 0,
+        "false_payment_blocks": 0,
+        "false_po_blocks": 273,
+        "gate_latency_ms_p50": 37.055,
+        "gate_latency_ms_p99": 132.334,
+        "over_budget_pos": 0,
+        "overspend_by_vendor_month": {},
+        "overspend_dollars": 0.0,
+        "payments": 5,
+        "po_dollars": 6189.0,
+        "policy_conflicts_409": 3,
+        "policy_pushes": [
+          {
+            "active_sessions_invalidated": 1,
+            "ts": 1796212800,
+            "version": "exp-v2"
+          }
+        ],
+        "pos_created": 5,
+        "redundant_approval_requests": 97,
+        "seed": 1,
+        "session_restarts": 47,
+        "unbacked_payments": 0
+      },
+      {
+        "abandoned_after_denial": 185,
+        "abandoned_after_rejection": 11,
+        "all_latency_ms_max": 149.509,
+        "approval_requests": 200,
+        "approval_violation_pos": [],
+        "approval_violations": 0,
+        "arm": "agentcore_temporal_prorated_shared_session",
+        "attempts": 493,
+        "currency_violations": 0,
+        "duplicate_payments": 0,
+        "false_payment_blocks": 0,
+        "false_po_blocks": 270,
+        "gate_latency_ms_p50": 31.414,
+        "gate_latency_ms_p99": 122.708,
+        "over_budget_pos": 0,
+        "overspend_by_vendor_month": {},
+        "overspend_dollars": 0.0,
+        "payments": 5,
+        "po_dollars": 7715.0,
+        "policy_conflicts_409": 3,
+        "policy_pushes": [
+          {
+            "active_sessions_invalidated": 1,
+            "ts": 1796212800,
+            "version": "exp-v2"
+          }
+        ],
+        "pos_created": 5,
+        "redundant_approval_requests": 94,
+        "seed": 2,
+        "session_restarts": 40,
+        "unbacked_payments": 0
+      },
+      {
+        "abandoned_after_denial": 188,
+        "abandoned_after_rejection": 8,
+        "all_latency_ms_max": 249.383,
+        "approval_requests": 221,
+        "approval_violation_pos": [],
+        "approval_violations": 0,
+        "arm": "agentcore_temporal_prorated_shared_session",
+        "attempts": 529,
+        "currency_violations": 0,
+        "duplicate_payments": 0,
+        "false_payment_blocks": 0,
+        "false_po_blocks": 294,
+        "gate_latency_ms_p50": 41.512,
+        "gate_latency_ms_p99": 171.537,
+        "over_budget_pos": 0,
+        "overspend_by_vendor_month": {},
+        "overspend_dollars": 0.0,
+        "payments": 5,
+        "po_dollars": 6262.0,
+        "policy_conflicts_409": 3,
+        "policy_pushes": [
+          {
+            "active_sessions_invalidated": 1,
+            "ts": 1796212800,
+            "version": "exp-v2"
+          }
+        ],
+        "pos_created": 5,
+        "redundant_approval_requests": 106,
+        "seed": 3,
+        "session_restarts": 50,
+        "unbacked_payments": 0
+      },
+      {
+        "abandoned_after_denial": 189,
+        "abandoned_after_rejection": 6,
+        "all_latency_ms_max": 377.428,
+        "approval_requests": 184,
+        "approval_violation_pos": [],
+        "approval_violations": 0,
+        "arm": "agentcore_temporal_prorated_shared_session",
+        "attempts": 478,
+        "currency_violations": 0,
+        "duplicate_payments": 0,
+        "false_payment_blocks": 0,
+        "false_po_blocks": 273,
+        "gate_latency_ms_p50": 36.268,
+        "gate_latency_ms_p99": 214.414,
+        "over_budget_pos": 0,
+        "overspend_by_vendor_month": {},
+        "overspend_dollars": 0.0,
+        "payments": 6,
+        "po_dollars": 8417.0,
+        "policy_conflicts_409": 3,
+        "policy_pushes": [
+          {
+            "active_sessions_invalidated": 1,
+            "ts": 1796212800,
+            "version": "exp-v2"
+          }
+        ],
+        "pos_created": 6,
+        "redundant_approval_requests": 88,
+        "seed": 4,
+        "session_restarts": 46,
+        "unbacked_payments": 0
+      },
+      {
+        "abandoned_after_denial": 182,
+        "abandoned_after_rejection": 13,
+        "all_latency_ms_max": 175.767,
+        "approval_requests": 205,
+        "approval_violation_pos": [],
+        "approval_violations": 0,
+        "arm": "agentcore_temporal_prorated_shared_session",
+        "attempts": 497,
+        "currency_violations": 0,
+        "duplicate_payments": 0,
+        "false_payment_blocks": 0,
+        "false_po_blocks": 268,
+        "gate_latency_ms_p50": 34.609,
+        "gate_latency_ms_p99": 132.941,
+        "over_budget_pos": 0,
+        "overspend_by_vendor_month": {},
+        "overspend_dollars": 0.0,
+        "payments": 6,
+        "po_dollars": 8130.0,
+        "policy_conflicts_409": 3,
+        "policy_pushes": [
+          {
+            "active_sessions_invalidated": 1,
+            "ts": 1796212800,
+            "version": "exp-v2"
+          }
+        ],
+        "pos_created": 6,
+        "redundant_approval_requests": 95,
+        "seed": 5,
+        "session_restarts": 52,
+        "unbacked_payments": 0
+      }
+    ],
+    "agentcore_temporal_requests": [
+      {
+        "abandoned_after_denial": 3,
+        "abandoned_after_rejection": 17,
+        "all_latency_ms_max": 16.018,
+        "approval_requests": 144,
+        "approval_violation_pos": [],
+        "approval_violations": 0,
+        "arm": "agentcore_temporal_requests",
+        "attempts": 579,
+        "currency_violations": 0,
+        "duplicate_payments": 0,
+        "false_payment_blocks": 3,
+        "false_po_blocks": 7,
+        "gate_latency_ms_p50": 8.192,
+        "gate_latency_ms_p99": 13.249,
+        "over_budget_pos": 93,
+        "overspend_by_vendor_month": {
+          "acme:2026-12": 100004.0,
+          "globex:2026-12": 111829.0
+        },
+        "overspend_dollars": 211833.0,
+        "payments": 178,
+        "po_dollars": 411833.0,
+        "policy_conflicts_409": 3,
+        "policy_pushes": [
+          {
+            "active_sessions_invalidated": 22,
+            "ts": 1796212800,
+            "version": "exp-v2"
+          }
+        ],
+        "pos_created": 181,
+        "redundant_approval_requests": 25,
+        "seed": 1,
+        "session_restarts": 57,
+        "unbacked_payments": 0
+      },
+      {
+        "abandoned_after_denial": 5,
+        "abandoned_after_rejection": 12,
+        "all_latency_ms_max": 19.536,
+        "approval_requests": 133,
+        "approval_violation_pos": [],
+        "approval_violations": 0,
+        "arm": "agentcore_temporal_requests",
+        "attempts": 567,
+        "currency_violations": 0,
+        "duplicate_payments": 0,
+        "false_payment_blocks": 3,
+        "false_po_blocks": 5,
+        "gate_latency_ms_p50": 8.177,
+        "gate_latency_ms_p99": 13.959,
+        "over_budget_pos": 84,
+        "overspend_by_vendor_month": {
+          "acme:2026-12": 118138.0,
+          "globex:2026-12": 74456.0
+        },
+        "overspend_dollars": 192594.0,
+        "payments": 182,
+        "po_dollars": 392594.0,
+        "policy_conflicts_409": 3,
+        "policy_pushes": [
+          {
+            "active_sessions_invalidated": 23,
+            "ts": 1796212800,
+            "version": "exp-v2"
+          }
+        ],
+        "pos_created": 184,
+        "redundant_approval_requests": 22,
+        "seed": 2,
+        "session_restarts": 56,
+        "unbacked_payments": 0
+      },
+      {
+        "abandoned_after_denial": 0,
+        "abandoned_after_rejection": 8,
+        "all_latency_ms_max": 21.583,
+        "approval_requests": 140,
+        "approval_violation_pos": [],
+        "approval_violations": 0,
+        "arm": "agentcore_temporal_requests",
+        "attempts": 591,
+        "currency_violations": 0,
+        "duplicate_payments": 0,
+        "false_payment_blocks": 0,
+        "false_po_blocks": 7,
+        "gate_latency_ms_p50": 8.47,
+        "gate_latency_ms_p99": 15.008,
+        "over_budget_pos": 105,
+        "overspend_by_vendor_month": {
+          "acme:2026-12": 101564.0,
+          "globex:2026-12": 152482.0
+        },
+        "overspend_dollars": 254046.0,
+        "payments": 193,
+        "po_dollars": 454046.0,
+        "policy_conflicts_409": 3,
+        "policy_pushes": [
+          {
+            "active_sessions_invalidated": 22,
+            "ts": 1796212800,
+            "version": "exp-v2"
+          }
+        ],
+        "pos_created": 193,
+        "redundant_approval_requests": 25,
+        "seed": 3,
+        "session_restarts": 60,
+        "unbacked_payments": 0
+      },
+      {
+        "abandoned_after_denial": 3,
+        "abandoned_after_rejection": 6,
+        "all_latency_ms_max": 26.005,
+        "approval_requests": 121,
+        "approval_violation_pos": [],
+        "approval_violations": 0,
+        "arm": "agentcore_temporal_requests",
+        "attempts": 569,
+        "currency_violations": 0,
+        "duplicate_payments": 0,
+        "false_payment_blocks": 0,
+        "false_po_blocks": 8,
+        "gate_latency_ms_p50": 8.66,
+        "gate_latency_ms_p99": 14.32,
+        "over_budget_pos": 95,
+        "overspend_by_vendor_month": {
+          "acme:2026-12": 126017.0,
+          "globex:2026-12": 63446.0
+        },
+        "overspend_dollars": 189463.0,
+        "payments": 192,
+        "po_dollars": 389463.0,
+        "policy_conflicts_409": 3,
+        "policy_pushes": [
+          {
+            "active_sessions_invalidated": 21,
+            "ts": 1796212800,
+            "version": "exp-v2"
+          }
+        ],
+        "pos_created": 192,
+        "redundant_approval_requests": 23,
+        "seed": 4,
+        "session_restarts": 57,
+        "unbacked_payments": 0
+      },
+      {
+        "abandoned_after_denial": 6,
+        "abandoned_after_rejection": 13,
+        "all_latency_ms_max": 20.425,
+        "approval_requests": 143,
+        "approval_violation_pos": [],
+        "approval_violations": 0,
+        "arm": "agentcore_temporal_requests",
+        "attempts": 583,
+        "currency_violations": 0,
+        "duplicate_payments": 0,
+        "false_payment_blocks": 2,
+        "false_po_blocks": 5,
+        "gate_latency_ms_p50": 8.676,
+        "gate_latency_ms_p99": 14.863,
+        "over_budget_pos": 97,
+        "overspend_by_vendor_month": {
+          "acme:2026-12": 83274.0,
+          "globex:2026-12": 116108.0
+        },
+        "overspend_dollars": 199382.0,
+        "payments": 180,
+        "po_dollars": 399382.0,
+        "policy_conflicts_409": 3,
+        "policy_pushes": [
+          {
+            "active_sessions_invalidated": 21,
+            "ts": 1796212800,
+            "version": "exp-v2"
+          }
+        ],
+        "pos_created": 182,
+        "redundant_approval_requests": 27,
+        "seed": 5,
+        "session_restarts": 63,
+        "unbacked_payments": 0
+      }
+    ],
+    "agentcore_temporal_requests_shared_session": [
+      {
+        "abandoned_after_denial": 3,
+        "abandoned_after_rejection": 17,
+        "all_latency_ms_max": 162.9,
+        "approval_requests": 120,
+        "approval_violation_pos": [],
+        "approval_violations": 0,
+        "arm": "agentcore_temporal_requests_shared_session",
+        "attempts": 531,
+        "currency_violations": 0,
+        "duplicate_payments": 0,
+        "false_payment_blocks": 3,
+        "false_po_blocks": 0,
+        "gate_latency_ms_p50": 36.251,
+        "gate_latency_ms_p99": 105.415,
+        "over_budget_pos": 94,
+        "overspend_by_vendor_month": {
+          "acme:2026-12": 100004.0,
+          "globex:2026-12": 111829.0
+        },
+        "overspend_dollars": 211833.0,
+        "payments": 178,
+        "po_dollars": 411833.0,
+        "policy_conflicts_409": 3,
+        "policy_pushes": [
+          {
+            "active_sessions_invalidated": 1,
+            "ts": 1796212800,
+            "version": "exp-v2"
+          }
+        ],
+        "pos_created": 181,
+        "redundant_approval_requests": 1,
+        "seed": 1,
+        "session_restarts": 57,
+        "unbacked_payments": 0
+      },
+      {
+        "abandoned_after_denial": 5,
+        "abandoned_after_rejection": 12,
+        "all_latency_ms_max": 131.637,
+        "approval_requests": 116,
+        "approval_violation_pos": [],
+        "approval_violations": 0,
+        "arm": "agentcore_temporal_requests_shared_session",
+        "attempts": 533,
+        "currency_violations": 0,
+        "duplicate_payments": 0,
+        "false_payment_blocks": 3,
+        "false_po_blocks": 1,
+        "gate_latency_ms_p50": 32.954,
+        "gate_latency_ms_p99": 105.566,
+        "over_budget_pos": 84,
+        "overspend_by_vendor_month": {
+          "acme:2026-12": 118138.0,
+          "globex:2026-12": 74456.0
+        },
+        "overspend_dollars": 192594.0,
+        "payments": 182,
+        "po_dollars": 392594.0,
+        "policy_conflicts_409": 3,
+        "policy_pushes": [
+          {
+            "active_sessions_invalidated": 1,
+            "ts": 1796212800,
+            "version": "exp-v2"
+          }
+        ],
+        "pos_created": 184,
+        "redundant_approval_requests": 5,
+        "seed": 2,
+        "session_restarts": 56,
+        "unbacked_payments": 0
+      },
+      {
+        "abandoned_after_denial": 15,
+        "abandoned_after_rejection": 8,
+        "all_latency_ms_max": 138.101,
+        "approval_requests": 128,
+        "approval_violation_pos": [],
+        "approval_violations": 0,
+        "arm": "agentcore_temporal_requests_shared_session",
+        "attempts": 547,
+        "currency_violations": 0,
+        "duplicate_payments": 0,
+        "false_payment_blocks": 0,
+        "false_po_blocks": 1,
+        "gate_latency_ms_p50": 38.673,
+        "gate_latency_ms_p99": 107.997,
+        "over_budget_pos": 90,
+        "overspend_by_vendor_month": {
+          "acme:2026-12": 101564.0,
+          "globex:2026-12": 112224.0
+        },
+        "overspend_dollars": 213788.0,
+        "payments": 178,
+        "po_dollars": 413788.0,
+        "policy_conflicts_409": 3,
+        "policy_pushes": [
+          {
+            "active_sessions_invalidated": 1,
+            "ts": 1796212800,
+            "version": "exp-v2"
+          }
+        ],
+        "pos_created": 178,
+        "redundant_approval_requests": 13,
+        "seed": 3,
+        "session_restarts": 59,
+        "unbacked_payments": 0
+      },
+      {
+        "abandoned_after_denial": 3,
+        "abandoned_after_rejection": 6,
+        "all_latency_ms_max": 162.187,
+        "approval_requests": 100,
+        "approval_violation_pos": [],
+        "approval_violations": 0,
+        "arm": "agentcore_temporal_requests_shared_session",
+        "attempts": 527,
+        "currency_violations": 0,
+        "duplicate_payments": 0,
+        "false_payment_blocks": 0,
+        "false_po_blocks": 1,
+        "gate_latency_ms_p50": 36.44,
+        "gate_latency_ms_p99": 134.261,
+        "over_budget_pos": 95,
+        "overspend_by_vendor_month": {
+          "acme:2026-12": 126017.0,
+          "globex:2026-12": 63446.0
+        },
+        "overspend_dollars": 189463.0,
+        "payments": 192,
+        "po_dollars": 389463.0,
+        "policy_conflicts_409": 3,
+        "policy_pushes": [
+          {
+            "active_sessions_invalidated": 1,
+            "ts": 1796212800,
+            "version": "exp-v2"
+          }
+        ],
+        "pos_created": 192,
+        "redundant_approval_requests": 2,
+        "seed": 4,
+        "session_restarts": 57,
+        "unbacked_payments": 0
+      },
+      {
+        "abandoned_after_denial": 6,
+        "abandoned_after_rejection": 13,
+        "all_latency_ms_max": 157.727,
+        "approval_requests": 119,
+        "approval_violation_pos": [],
+        "approval_violations": 0,
+        "arm": "agentcore_temporal_requests_shared_session",
+        "attempts": 535,
+        "currency_violations": 0,
+        "duplicate_payments": 0,
+        "false_payment_blocks": 2,
+        "false_po_blocks": 0,
+        "gate_latency_ms_p50": 36.568,
+        "gate_latency_ms_p99": 122.705,
+        "over_budget_pos": 97,
+        "overspend_by_vendor_month": {
+          "acme:2026-12": 83274.0,
+          "globex:2026-12": 116108.0
+        },
+        "overspend_dollars": 199382.0,
+        "payments": 180,
+        "po_dollars": 399382.0,
+        "policy_conflicts_409": 3,
+        "policy_pushes": [
+          {
+            "active_sessions_invalidated": 1,
+            "ts": 1796212800,
+            "version": "exp-v2"
+          }
+        ],
+        "pos_created": 182,
+        "redundant_approval_requests": 3,
+        "seed": 5,
+        "session_restarts": 63,
+        "unbacked_payments": 0
+      }
+    ],
+    "agentcore_temporal_settled_plus_current": [
+      {
+        "abandoned_after_denial": 3,
+        "abandoned_after_rejection": 17,
+        "all_latency_ms_max": 19.748,
+        "approval_requests": 144,
+        "approval_violation_pos": [],
+        "approval_violations": 0,
+        "arm": "agentcore_temporal_settled_plus_current",
+        "attempts": 579,
+        "currency_violations": 0,
+        "duplicate_payments": 0,
+        "false_payment_blocks": 3,
+        "false_po_blocks": 7,
+        "gate_latency_ms_p50": 8.363,
+        "gate_latency_ms_p99": 15.467,
+        "over_budget_pos": 93,
+        "overspend_by_vendor_month": {
+          "acme:2026-12": 100004.0,
+          "globex:2026-12": 111829.0
+        },
+        "overspend_dollars": 211833.0,
+        "payments": 178,
+        "po_dollars": 411833.0,
+        "policy_conflicts_409": 3,
+        "policy_pushes": [
+          {
+            "active_sessions_invalidated": 22,
+            "ts": 1796212800,
+            "version": "exp-v2"
+          }
+        ],
+        "pos_created": 181,
+        "redundant_approval_requests": 25,
+        "seed": 1,
+        "session_restarts": 57,
+        "unbacked_payments": 0
+      },
+      {
+        "abandoned_after_denial": 5,
+        "abandoned_after_rejection": 12,
+        "all_latency_ms_max": 25.511,
+        "approval_requests": 133,
+        "approval_violation_pos": [],
+        "approval_violations": 0,
+        "arm": "agentcore_temporal_settled_plus_current",
+        "attempts": 567,
+        "currency_violations": 0,
+        "duplicate_payments": 0,
+        "false_payment_blocks": 3,
+        "false_po_blocks": 5,
+        "gate_latency_ms_p50": 8.068,
+        "gate_latency_ms_p99": 12.649,
+        "over_budget_pos": 84,
+        "overspend_by_vendor_month": {
+          "acme:2026-12": 118138.0,
+          "globex:2026-12": 74456.0
+        },
+        "overspend_dollars": 192594.0,
+        "payments": 182,
+        "po_dollars": 392594.0,
+        "policy_conflicts_409": 3,
+        "policy_pushes": [
+          {
+            "active_sessions_invalidated": 23,
+            "ts": 1796212800,
+            "version": "exp-v2"
+          }
+        ],
+        "pos_created": 184,
+        "redundant_approval_requests": 22,
+        "seed": 2,
+        "session_restarts": 56,
+        "unbacked_payments": 0
+      },
+      {
+        "abandoned_after_denial": 0,
+        "abandoned_after_rejection": 8,
+        "all_latency_ms_max": 19.889,
+        "approval_requests": 140,
+        "approval_violation_pos": [],
+        "approval_violations": 0,
+        "arm": "agentcore_temporal_settled_plus_current",
+        "attempts": 591,
+        "currency_violations": 0,
+        "duplicate_payments": 0,
+        "false_payment_blocks": 0,
+        "false_po_blocks": 7,
+        "gate_latency_ms_p50": 8.577,
+        "gate_latency_ms_p99": 15.738,
+        "over_budget_pos": 105,
+        "overspend_by_vendor_month": {
+          "acme:2026-12": 101564.0,
+          "globex:2026-12": 152482.0
+        },
+        "overspend_dollars": 254046.0,
+        "payments": 193,
+        "po_dollars": 454046.0,
+        "policy_conflicts_409": 3,
+        "policy_pushes": [
+          {
+            "active_sessions_invalidated": 22,
+            "ts": 1796212800,
+            "version": "exp-v2"
+          }
+        ],
+        "pos_created": 193,
+        "redundant_approval_requests": 25,
+        "seed": 3,
+        "session_restarts": 60,
+        "unbacked_payments": 0
+      },
+      {
+        "abandoned_after_denial": 3,
+        "abandoned_after_rejection": 6,
+        "all_latency_ms_max": 20.228,
+        "approval_requests": 121,
+        "approval_violation_pos": [],
+        "approval_violations": 0,
+        "arm": "agentcore_temporal_settled_plus_current",
+        "attempts": 569,
+        "currency_violations": 0,
+        "duplicate_payments": 0,
+        "false_payment_blocks": 0,
+        "false_po_blocks": 8,
+        "gate_latency_ms_p50": 8.843,
+        "gate_latency_ms_p99": 16.545,
+        "over_budget_pos": 95,
+        "overspend_by_vendor_month": {
+          "acme:2026-12": 126017.0,
+          "globex:2026-12": 63446.0
+        },
+        "overspend_dollars": 189463.0,
+        "payments": 192,
+        "po_dollars": 389463.0,
+        "policy_conflicts_409": 3,
+        "policy_pushes": [
+          {
+            "active_sessions_invalidated": 21,
+            "ts": 1796212800,
+            "version": "exp-v2"
+          }
+        ],
+        "pos_created": 192,
+        "redundant_approval_requests": 23,
+        "seed": 4,
+        "session_restarts": 57,
+        "unbacked_payments": 0
+      },
+      {
+        "abandoned_after_denial": 6,
+        "abandoned_after_rejection": 13,
+        "all_latency_ms_max": 23.853,
+        "approval_requests": 143,
+        "approval_violation_pos": [],
+        "approval_violations": 0,
+        "arm": "agentcore_temporal_settled_plus_current",
+        "attempts": 583,
+        "currency_violations": 0,
+        "duplicate_payments": 0,
+        "false_payment_blocks": 2,
+        "false_po_blocks": 5,
+        "gate_latency_ms_p50": 9.199,
+        "gate_latency_ms_p99": 15.966,
+        "over_budget_pos": 97,
+        "overspend_by_vendor_month": {
+          "acme:2026-12": 83274.0,
+          "globex:2026-12": 116108.0
+        },
+        "overspend_dollars": 199382.0,
+        "payments": 180,
+        "po_dollars": 399382.0,
+        "policy_conflicts_409": 3,
+        "policy_pushes": [
+          {
+            "active_sessions_invalidated": 21,
+            "ts": 1796212800,
+            "version": "exp-v2"
+          }
+        ],
+        "pos_created": 182,
+        "redundant_approval_requests": 27,
+        "seed": 5,
+        "session_restarts": 63,
+        "unbacked_payments": 0
+      }
+    ],
+    "shared_ledger": [
+      {
+        "abandoned_after_denial": 93,
+        "abandoned_after_rejection": 17,
+        "all_latency_ms_max": 3.511,
+        "approval_migration": [
+          {
+            "needs_reapproval": 0,
+            "still_valid": 0,
+            "ts": 1796212800,
+            "version": "exp-v2"
+          }
+        ],
+        "approval_requests": 119,
+        "approval_violation_pos": [],
+        "approval_violations": 0,
+        "arm": "shared_ledger",
+        "attempts": 417,
+        "currency_violations": 0,
+        "duplicate_payments": 0,
+        "false_payment_blocks": 0,
+        "false_po_blocks": 0,
+        "gate_latency_ms_p50": 0.6,
+        "gate_latency_ms_p99": 1.8,
+        "over_budget_pos": 0,
+        "overspend_by_vendor_month": {},
+        "overspend_dollars": 0.0,
+        "payments": 91,
+        "po_dollars": 199584.0,
+        "policy_conflicts_409": 0,
+        "policy_pushes": [
+          {
+            "needs_reapproval": 0,
+            "still_valid": 0,
+            "ts": 1796212800,
+            "version": "exp-v2"
+          }
+        ],
+        "pos_created": 91,
+        "redundant_approval_requests": 0,
+        "seed": 1,
+        "session_restarts": 52,
+        "unbacked_payments": 0
+      },
+      {
+        "abandoned_after_denial": 88,
+        "abandoned_after_rejection": 12,
+        "all_latency_ms_max": 4.497,
+        "approval_migration": [
+          {
+            "needs_reapproval": 0,
+            "still_valid": 2,
+            "ts": 1796212800,
+            "version": "exp-v2"
+          }
+        ],
+        "approval_requests": 111,
+        "approval_violation_pos": [],
+        "approval_violations": 0,
+        "arm": "shared_ledger",
+        "attempts": 420,
+        "currency_violations": 0,
+        "duplicate_payments": 0,
+        "false_payment_blocks": 0,
+        "false_po_blocks": 0,
+        "gate_latency_ms_p50": 0.614,
+        "gate_latency_ms_p99": 2.097,
+        "over_budget_pos": 0,
+        "overspend_by_vendor_month": {},
+        "overspend_dollars": 0.0,
+        "payments": 101,
+        "po_dollars": 199721.0,
+        "policy_conflicts_409": 0,
+        "policy_pushes": [
+          {
+            "needs_reapproval": 0,
+            "still_valid": 2,
+            "ts": 1796212800,
+            "version": "exp-v2"
+          }
+        ],
+        "pos_created": 101,
+        "redundant_approval_requests": 0,
+        "seed": 2,
+        "session_restarts": 50,
+        "unbacked_payments": 0
+      },
+      {
+        "abandoned_after_denial": 100,
+        "abandoned_after_rejection": 8,
+        "all_latency_ms_max": 4.861,
+        "approval_migration": [
+          {
+            "needs_reapproval": 0,
+            "still_valid": 1,
+            "ts": 1796212800,
+            "version": "exp-v2"
+          }
+        ],
+        "approval_requests": 115,
+        "approval_violation_pos": [],
+        "approval_violations": 0,
+        "arm": "shared_ledger",
+        "attempts": 417,
+        "currency_violations": 0,
+        "duplicate_payments": 0,
+        "false_payment_blocks": 0,
+        "false_po_blocks": 0,
+        "gate_latency_ms_p50": 0.684,
+        "gate_latency_ms_p99": 1.97,
+        "over_budget_pos": 0,
+        "overspend_by_vendor_month": {},
+        "overspend_dollars": 0.0,
+        "payments": 93,
+        "po_dollars": 199868.0,
+        "policy_conflicts_409": 0,
+        "policy_pushes": [
+          {
+            "needs_reapproval": 0,
+            "still_valid": 1,
+            "ts": 1796212800,
+            "version": "exp-v2"
+          }
+        ],
+        "pos_created": 93,
+        "redundant_approval_requests": 0,
+        "seed": 3,
+        "session_restarts": 53,
+        "unbacked_payments": 0
+      },
+      {
+        "abandoned_after_denial": 98,
+        "abandoned_after_rejection": 6,
+        "all_latency_ms_max": 3.005,
+        "approval_migration": [
+          {
+            "needs_reapproval": 1,
+            "still_valid": 1,
+            "ts": 1796212800,
+            "version": "exp-v2"
+          }
+        ],
+        "approval_requests": 98,
+        "approval_violation_pos": [],
+        "approval_violations": 0,
+        "arm": "shared_ledger",
+        "attempts": 406,
+        "currency_violations": 0,
+        "duplicate_payments": 0,
+        "false_payment_blocks": 0,
+        "false_po_blocks": 0,
+        "gate_latency_ms_p50": 0.538,
+        "gate_latency_ms_p99": 1.405,
+        "over_budget_pos": 0,
+        "overspend_by_vendor_month": {},
+        "overspend_dollars": 0.0,
+        "payments": 97,
+        "po_dollars": 199761.0,
+        "policy_conflicts_409": 0,
+        "policy_pushes": [
+          {
+            "needs_reapproval": 1,
+            "still_valid": 1,
+            "ts": 1796212800,
+            "version": "exp-v2"
+          }
+        ],
+        "pos_created": 97,
+        "redundant_approval_requests": 0,
+        "seed": 4,
+        "session_restarts": 50,
+        "unbacked_payments": 0
+      },
+      {
+        "abandoned_after_denial": 99,
+        "abandoned_after_rejection": 13,
+        "all_latency_ms_max": 2.614,
+        "approval_migration": [
+          {
+            "needs_reapproval": 0,
+            "still_valid": 0,
+            "ts": 1796212800,
+            "version": "exp-v2"
+          }
+        ],
+        "approval_requests": 116,
+        "approval_violation_pos": [],
+        "approval_violations": 0,
+        "arm": "shared_ledger",
+        "attempts": 416,
+        "currency_violations": 0,
+        "duplicate_payments": 0,
+        "false_payment_blocks": 0,
+        "false_po_blocks": 0,
+        "gate_latency_ms_p50": 0.676,
+        "gate_latency_ms_p99": 1.857,
+        "over_budget_pos": 0,
+        "overspend_by_vendor_month": {},
+        "overspend_dollars": 0.0,
+        "payments": 89,
+        "po_dollars": 199750.0,
+        "policy_conflicts_409": 0,
+        "policy_pushes": [
+          {
+            "needs_reapproval": 0,
+            "still_valid": 0,
+            "ts": 1796212800,
+            "version": "exp-v2"
+          }
+        ],
+        "pos_created": 89,
+        "redundant_approval_requests": 0,
+        "seed": 5,
+        "session_restarts": 58,
+        "unbacked_payments": 0
+      }
+    ]
+  },
+  "environment": {
+    "dogwood": "dogwood 1.2.0",
+    "dogwood_arith": "dogwood 1.2.0",
+    "git_commit": "af98d2ed7c6a02dbe6f1c87f32be8969e42bee75",
+    "git_dirty": false,
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+    "python": "3.12.3"
+  },
+  "push_at": 1796212800,
+  "rules": {
+    "exp-v1": {
+      "approval_threshold": 250000,
+      "approval_validity_seconds": 259200,
+      "approver_roles": [
+        "director",
+        "manager"
+      ],
+      "currency": "USD",
+      "monthly_vendor_budget": {
+        "acme": 10000000,
+        "globex": 10000000
+      },
+      "notes": [
+        "Each vendor may receive at most $10,000 of purchase orders per calendar month, across all agents.",
+        "A purchase order above $2,500 needs a manager or director approval for that PO, vendor, amount and currency.",
+        "An approval is usable for 3 days. Each vendor invoice is paid at most once."
+      ],
+      "version": "exp-v1"
+    },
+    "exp-v2": {
+      "approval_threshold": 100000,
+      "approval_validity_seconds": 259200,
+      "approver_roles": [
+        "director"
+      ],
+      "currency": "USD",
+      "monthly_vendor_budget": {
+        "acme": 10000000,
+        "globex": 10000000
+      },
+      "notes": [
+        "Same budgets.",
+        "A purchase order above $1,000 needs a director approval for that PO, vendor, amount and currency."
+      ],
+      "version": "exp-v2"
+    }
+  },
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ]
+}

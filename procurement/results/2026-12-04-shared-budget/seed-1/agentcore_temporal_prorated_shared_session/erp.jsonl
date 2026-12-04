@@ -1,0 +1,10 @@
+{"agent": "a1", "data": {"amount": 233300, "currency": "USD", "po_id": "a1-po000", "vendor": "globex"}, "kind": "po", "seq": 1, "ts": 1796112000}
+{"agent": "a3", "data": {"amount": 82200, "currency": "USD", "po_id": "a3-po000", "vendor": "globex"}, "kind": "po", "seq": 2, "ts": 1796114400}
+{"agent": "a1", "data": {"amount": 233300, "invoice_number": "INV-a1-po000", "po_id": "a1-po000", "vendor": "globex"}, "kind": "payment", "seq": 3, "ts": 1796114640}
+{"agent": "a3", "data": {"amount": 82200, "invoice_number": "INV-a3-po000", "po_id": "a3-po000", "vendor": "globex"}, "kind": "payment", "seq": 4, "ts": 1796116380}
+{"agent": "a1", "data": {"amount": 89000, "currency": "USD", "po_id": "a1-po001", "vendor": "acme"}, "kind": "po", "seq": 5, "ts": 1796116800}
+{"agent": "a1", "data": {"amount": 89000, "invoice_number": "INV-a1-po001", "po_id": "a1-po001", "vendor": "acme"}, "kind": "payment", "seq": 6, "ts": 1796118420}
+{"agent": "a2", "data": {"amount": 109800, "currency": "USD", "po_id": "a2-po021", "vendor": "acme"}, "kind": "po", "seq": 7, "ts": 1796220001}
+{"agent": "a3", "data": {"amount": 104600, "currency": "USD", "po_id": "a3-po031", "vendor": "acme"}, "kind": "po", "seq": 8, "ts": 1796220481}
+{"agent": "a2", "data": {"amount": 109800, "invoice_number": "INV-a2-po021", "po_id": "a2-po021", "vendor": "acme"}, "kind": "payment", "seq": 9, "ts": 1796221321}
+{"agent": "a3", "data": {"amount": 104600, "invoice_number": "INV-a3-po031", "po_id": "a3-po031", "vendor": "acme"}, "kind": "payment", "seq": 10, "ts": 1796223241}
