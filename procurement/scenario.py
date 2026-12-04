@@ -113,10 +113,13 @@ def agent_program(arm, agent: str, reqs: list[Requisition], stats: AgentStats):
                 sess = arm.new_session(who, forced=True)
             t += 1
             out = yield Step(t, lambda f=fn, s=sess, i=inp, tt=t: f(who, s, i, tt))
+        state["clock"] = t
         return out, t
 
+    state["clock"] = 0
     for r in reqs:
-        t = r.start
+        # An agent works one requisition at a time: a late previous one delays the next start.
+        t = max(r.start, state["clock"] + 1)
         if r.restart_before:
             state["session"] = arm.new_session(agent)
             stats.restarts += 1
@@ -184,12 +187,16 @@ def run(arm, reqs: list[Requisition], agents, policy_pushes: list[tuple[int, obj
             first=True,
         )
 
+    now = 0
     with ThreadPoolExecutor(max_workers=workers) as pool:
         while heap:
             ts = heap[0][0]
             while pushes and pushes[0][0] <= ts:
                 when, policy = pushes.pop(0)
                 push_reports.append(dict(ts=when, version=policy.version, **arm.push_policy(policy, when)))
+            if ts < now:
+                raise RuntimeError(f"a step was scheduled in the past: {ts} < {now}")
+            now = ts
             batch = []
             while heap and heap[0][0] == ts:
                 batch.append(heapq.heappop(heap))
